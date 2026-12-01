@@ -55,7 +55,7 @@
     "safelync": {
       "name": "SafeLync",
       "category": "Telemedicine",
-      "desc": "A non-face-to-face medical solution that safely connects healthcare providers and patients anytime, anywhere. Video consultations, prescription management, and health record sharing — all in one platform."
+      "desc": "Video consultation, prescription management, and health record sharing in one platform—also deployable as a standalone lightweight EMR in underserved global regions."
     },
     "safeentry": {
       "name": "SafeEntry",
@@ -582,6 +582,17 @@
           "point2Desc": "Request- and session-scoped identifiers for lookup",
           "point3Label": "Retention & access",
           "point3Desc": "Legal retention and privileged-access rules (phased)"
+        },
+        "global": {
+          "eyebrow": "Scalability",
+          "title": "All-in-One Deployment for Global Underserved Regions",
+          "desc": "Operates alongside existing hospital workflows, or deploys immediately as a standalone lightweight EMR and teleconsultation platform in resource-limited international regions without EMR infrastructure.",
+          "point1Label": "Integrated Mode",
+          "point1Desc": "Consultation platform working with hospital EMR/HIS",
+          "point2Label": "Standalone Mode",
+          "point2Desc": "Lightweight all-in-one deployment for underserved regions",
+          "point3Label": "Standards-Based",
+          "point3Desc": "FHIR R4 foundation for local system integration pathways"
         }
       }
     },

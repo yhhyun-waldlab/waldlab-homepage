@@ -692,6 +692,7 @@ export default function SafeLyncPage() {
               { icon: Lock,          key: "security",      accent: "#FA5252" },
               { icon: Building2,     key: "multisite",     accent: "#FD7E14" },
               { icon: ClipboardList, key: "audit",         accent: "#82C91E" },
+              { icon: Globe2,        key: "global",        accent: "#1971C2" },
             ].map(({ icon: Icon, key, accent }) => (
               <div key={key}
                 className="rounded-2xl p-6 border border-wald-100 hover:border-wald-200 hover:shadow-md transition-all group">
