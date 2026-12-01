@@ -427,11 +427,11 @@
       "cards": {
         "consult": {
           "title": "Video consultation",
-          "desc": "Real-time communication on WebRTC standards; adaptive codecs tuned to network conditions support stable sessions. Recording, e-signed prescriptions, record sync."
+          "desc": "Real-time WebRTC communication with adaptive codec support for stable connectivity across varying networks, integrated with consultation session and record management."
         },
         "prescription": {
           "title": "E-prescription",
-          "desc": "PKI-signed e-prescriptions: issue, deliver, history. Pharmacy integration."
+          "desc": "Electronic prescription drafting, history management, and staged support for PKI digital signatures and pharmacy integration according to institutional and regulatory requirements."
         },
         "collab": {
           "title": "Requests & results",
@@ -457,7 +457,7 @@
         "security": {
           "badge": "Security & Privacy",
           "title": "Security & Privacy",
-          "desc": "Privacy by Design from early architecture; practices aim to keep sensitive data out of logs and observability. RBAC limits access by role. Internal coding guidelines reference ISMS-P and common international materials in preparation for standard certifications."
+          "desc": "Applies Privacy by Design from the ground up, preventing sensitive data from appearing in logs or telemetry. Enforces least privilege via RBAC, with internal security controls aligned to ISO/IEC 27001, ISO/IEC 27701, and ISMS-P in preparation for domestic and international certifications."
         },
         "org": {
           "badge": "Organization Management",

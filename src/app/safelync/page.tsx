@@ -407,7 +407,7 @@ export default function SafeLyncPage() {
             {([
               { key: "interop",  icon: ArrowLeftRight, accent: BLUE,       tags: ["HL7 FHIR R4 v4.0.1", "LOINC", "UCUM", "KCD"] },
               { key: "samd",     icon: ClipboardList,  accent: "#20C997",  tags: ["Unit Test", "SaMD", "식약처 / MFDS", "CE-MDR", "Traceability"] },
-              { key: "security", icon: Lock,           accent: "#7950F2",  tags: ["Privacy by Design", "RBAC", "ISMS-P"] },
+              { key: "security", icon: Lock,           accent: "#7950F2",  tags: ["Privacy by Design", "RBAC", "ISO/IEC 27001", "ISO/IEC 27701", "ISMS-P"] },
               { key: "org",      icon: Building2,      accent: "#FD7E14",  tags: ["Multi-tenancy", "Clinic Isolation", "Recursive Org Chart"] },
             ] as const).map(({ key, icon: Icon, accent, tags }) => (
               <div
