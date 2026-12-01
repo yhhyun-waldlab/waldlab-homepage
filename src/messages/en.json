@@ -584,7 +584,7 @@
           "point3Desc": "Legal retention and privileged-access rules (phased)"
         },
         "global": {
-          "eyebrow": "Scalability",
+          "eyebrow": "Summary",
           "title": "All-in-One Deployment for Global Underserved Regions",
           "desc": "Operates alongside existing hospital workflows, or deploys immediately as a standalone lightweight EMR and teleconsultation platform in resource-limited international regions without EMR infrastructure.",
           "point1Label": "Integrated Mode",
