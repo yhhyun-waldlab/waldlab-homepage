@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { Locale } from "@/lib/i18n";
 import { listAnnouncements } from "@/lib/announcements-store";
+import { filterPublishedAnnouncements } from "@/lib/announcementPublish";
 
 function formatDisplayDate(iso: string, locale: Locale): string {
   const [y, m, d] = iso.split("-");
@@ -27,7 +28,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const announcements = await listAnnouncements();
-    const sorted = [...announcements].sort((a, b) =>
+    const published = filterPublishedAnnouncements(announcements);
+    const sorted = [...published].sort((a, b) =>
       b.date.localeCompare(a.date)
     );
     const slice = sorted.slice(0, limit);

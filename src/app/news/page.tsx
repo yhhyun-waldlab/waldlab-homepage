@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Megaphone } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { listAnnouncements } from "@/lib/announcements-store";
+import { filterPublishedAnnouncements } from "@/lib/announcementPublish";
 import {
   CATEGORY_LABELS,
   type Announcement,
@@ -49,7 +50,7 @@ export default async function NewsPage({ searchParams }: Props) {
   const isKo = locale === "ko";
   const selectedCategory = sp.category as AnnouncementCategory | undefined;
 
-  const announcements = await listAnnouncements();
+  const announcements = filterPublishedAnnouncements(await listAnnouncements());
   const sorted: Announcement[] = [...announcements].sort((a, b) =>
     b.date.localeCompare(a.date)
   );
