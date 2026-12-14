@@ -197,7 +197,7 @@ export default function NewsSection({ t, locale }: NewsSectionProps) {
                     onClick={() => setModal({ kind: "announcement", item })}
                     className="group w-full text-left h-full min-h-[220px] flex flex-col rounded-2xl border border-wald-700/45 border-l-[3px] border-l-wald-ember bg-wald-900/55 backdrop-blur-sm p-6 shadow-lg shadow-black/25 transition-all duration-300 hover:border-wald-500/50 hover:bg-wald-900/75 hover:shadow-[0_20px_50px_-12px_rgba(201,107,44,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-wald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-wald-950"
                   >
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light">
+                    <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light">
                       {item.tag || "—"}
                     </span>
                     <span className="mt-2 text-xs text-wald-500 tabular-nums">{item.date || "—"}</span>
@@ -238,7 +238,7 @@ export default function NewsSection({ t, locale }: NewsSectionProps) {
                         }
                         className="group w-full text-left h-full min-h-[220px] flex flex-col rounded-2xl border border-wald-700/45 border-l-[3px] border-l-wald-ember bg-wald-900/55 backdrop-blur-sm p-6 shadow-lg shadow-black/25 transition-all duration-300 hover:border-wald-500/50 hover:bg-wald-900/75 hover:shadow-[0_20px_50px_-12px_rgba(201,107,44,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-wald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-wald-950"
                       >
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light">
+                        <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light">
                           {card.tag}
                         </span>
                         <span className="mt-2 text-xs text-wald-500 tabular-nums">{card.date}</span>
@@ -255,7 +255,7 @@ export default function NewsSection({ t, locale }: NewsSectionProps) {
                       </button>
                     ) : (
                       <div className="h-full min-h-[220px] flex flex-col rounded-2xl border border-wald-800/70 bg-wald-950/40 p-6 opacity-85">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-wald-500">
+                        <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-wald-500">
                           {card.tag}
                         </span>
                         <span className="mt-2 text-xs text-wald-600 tabular-nums">{card.date}</span>
@@ -314,7 +314,7 @@ export default function NewsSection({ t, locale }: NewsSectionProps) {
 
             {modal.kind === "announcement" ? (
               <>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light mb-2">
+                <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light mb-2">
                   {modal.item.tag || "—"}
                 </p>
                 <p className="text-xs text-wald-500 mb-3 tabular-nums">{modal.item.date || "—"}</p>
@@ -331,7 +331,7 @@ export default function NewsSection({ t, locale }: NewsSectionProps) {
                   const pre = staticNewsKeyPrefix(modal.card);
                   return (
                     <>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light mb-2">
+                      <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider text-wald-ember-light mb-2">
                         {t(`${pre}.tag`)}
                       </p>
                       <p className="text-xs text-wald-500 mb-3 tabular-nums">

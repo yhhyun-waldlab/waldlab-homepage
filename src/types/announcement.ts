@@ -35,5 +35,5 @@ export const CATEGORY_LABELS: Record<AnnouncementCategory, { ko: string; en: str
   'tech-news': { ko: '기술소식', en: 'Tech News' },
   insight: { ko: '인사이트', en: 'Insight' },
   notice: { ko: '공지', en: 'Notice' },
-  ip: { ko: '지적재산권', en: 'Intellectual Property' },
+  ip: { ko: '지적재산권', en: 'IP Rights' },
 };

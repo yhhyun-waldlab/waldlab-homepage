@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { Locale } from "@/lib/i18n";
 import { listAnnouncements } from "@/lib/announcements-store";
 import { filterPublishedAnnouncements } from "@/lib/announcementPublish";
+import { CATEGORY_LABELS } from "@/types/announcement";
 
 function formatDisplayDate(iso: string, locale: Locale): string {
   const [y, m, d] = iso.split("-");
@@ -36,7 +37,10 @@ export async function GET(request: NextRequest) {
 
     const items = slice.map((a) => ({
       id: a.id,
-      tag: lang === "en" ? a.tag.en : a.tag.ko,
+      tag:
+        lang === "en"
+          ? CATEGORY_LABELS[a.category].en
+          : CATEGORY_LABELS[a.category].ko,
       title: lang === "en" ? a.title.en : a.title.ko,
       excerpt: lang === "en" ? a.excerpt.en : a.excerpt.ko,
       body: lang === "en" ? a.body.en : a.body.ko,

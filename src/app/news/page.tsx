@@ -139,7 +139,7 @@ export default async function NewsPage({ searchParams }: Props) {
             <Link
               key={cat}
               href={`/news?lang=${locale}&category=${cat}`}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+              className={`whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 selectedCategory === cat
                   ? "bg-wald-800 text-white border border-wald-600"
                   : "bg-wald-900/50 text-wald-400 border border-wald-800/50 hover:bg-wald-800/70"
@@ -174,14 +174,14 @@ export default async function NewsPage({ searchParams }: Props) {
                   {/* 태그 */}
                   <span className="inline-flex items-center">
                     <span
-                      className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
+                      className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
                       style={{
                         background: CATEGORY_COLORS[item.category as AnnouncementCategory]?.bg || "rgba(107,114,128,0.12)",
                         color: CATEGORY_COLORS[item.category as AnnouncementCategory]?.text || "rgba(156,163,175,0.9)",
                         border: `1px solid ${CATEGORY_COLORS[item.category as AnnouncementCategory]?.border || "rgba(107,114,128,0.25)"}`,
                       }}
                     >
-                      {localText(item.tag, locale)}
+                      {localText(CATEGORY_LABELS[item.category], locale)}
                     </span>
                   </span>
                   {/* 제목 */}
