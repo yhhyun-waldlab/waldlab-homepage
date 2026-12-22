@@ -29,7 +29,7 @@ function ParagraphWithCopyEmail({
   }
 
   const emailButtonClass =
-    "cursor-pointer bg-transparent border-0 p-0 font-inherit text-wald-400 underline decoration-wald-600/50 underline-offset-2 hover:text-wald-200 hover:decoration-wald-400 transition-colors";
+    "cursor-pointer bg-transparent border-0 p-0 font-inherit text-wald-400 hover:text-wald-200 transition-colors";
 
   return (
     <p>
