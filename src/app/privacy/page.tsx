@@ -1,15 +1,56 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import type { Locale } from "@/lib/i18n";
 import { createTranslator } from "@/lib/i18n";
 import { localeFromSearchParam } from "@/lib/legal-page-locale";
+import { copyTextToClipboard } from "@/lib/copyText";
 import {
   PRIVACY_INTRO_EN,
   PRIVACY_SECTIONS_EN,
 } from "@/content/legal-privacy-en";
+
+const CONTACT_EMAIL = "info@waldlab.kr";
+
+function ParagraphWithCopyEmail({
+  text,
+  onCopyEmail,
+  emailCopyTitle,
+}: {
+  text: string;
+  onCopyEmail: () => void;
+  emailCopyTitle: string;
+}) {
+  const parts = text.split(CONTACT_EMAIL);
+  if (parts.length === 1) {
+    return <p>{text}</p>;
+  }
+
+  const emailButtonClass =
+    "cursor-pointer bg-transparent border-0 p-0 font-inherit text-wald-400 underline decoration-wald-600/50 underline-offset-2 hover:text-wald-200 hover:decoration-wald-400 transition-colors";
+
+  return (
+    <p>
+      {parts.map((part, i) => (
+        <Fragment key={i}>
+          {part}
+          {i < parts.length - 1 ? (
+            <button
+              type="button"
+              onClick={onCopyEmail}
+              className={emailButtonClass}
+              title={emailCopyTitle}
+            >
+              {CONTACT_EMAIL}
+            </button>
+          ) : null}
+        </Fragment>
+      ))}
+    </p>
+  );
+}
 
 type Messages = Record<string, unknown>;
 
@@ -89,6 +130,8 @@ export default function PrivacyPage() {
     return saved === "en" || saved === "ko" ? saved : "ko";
   });
   const [messages, setMessages] = useState<Messages | null>(null);
+  const [toastVisible, setToastVisible] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const setPersistedLocale = (next: Locale) => {
     setLocale(next);
@@ -122,6 +165,12 @@ export default function PrivacyPage() {
       );
   }, [locale]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   if (!messages) {
     return (
       <div className="min-h-screen bg-wald-950 flex items-center justify-center">
@@ -133,6 +182,22 @@ export default function PrivacyPage() {
   const t = createTranslator(messages);
   const intro = locale === "en" ? PRIVACY_INTRO_EN : INTRO;
   const sections = locale === "en" ? PRIVACY_SECTIONS_EN : PRIVACY_SECTIONS;
+
+  const showCopyToast = () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToastVisible(true);
+    toastTimerRef.current = setTimeout(() => {
+      setToastVisible(false);
+      toastTimerRef.current = null;
+    }, 2300);
+  };
+
+  const handleCopyEmail = async () => {
+    const ok = await copyTextToClipboard(CONTACT_EMAIL);
+    if (ok) showCopyToast();
+  };
+
+  const emailCopyTitle = t("footer.emailCopyTitle");
 
   return (
     <div className="min-h-screen bg-wald-950 text-white flex flex-col">
@@ -173,7 +238,12 @@ export default function PrivacyPage() {
                 </h2>
                 <div className="space-y-3 text-sm sm:text-[15px] text-wald-300 leading-relaxed">
                   {section.paragraphs.map((p, i) => (
-                    <p key={i}>{p}</p>
+                    <ParagraphWithCopyEmail
+                      key={i}
+                      text={p}
+                      onCopyEmail={handleCopyEmail}
+                      emailCopyTitle={emailCopyTitle}
+                    />
                   ))}
                 </div>
               </section>
@@ -192,6 +262,16 @@ export default function PrivacyPage() {
       </main>
 
       <Footer t={t} locale={locale} />
+
+      {toastVisible ? (
+        <div
+          className="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-lg border border-wald-700 bg-wald-800 px-4 py-2.5 text-sm text-white shadow-lg"
+          role="status"
+          aria-live="polite"
+        >
+          {t("footer.emailCopyToast")}
+        </div>
+      ) : null}
     </div>
   );
 }
