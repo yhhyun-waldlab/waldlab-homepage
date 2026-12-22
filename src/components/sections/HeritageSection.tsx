@@ -411,6 +411,10 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "2021 Mongolia Post-Care Center Operation", client: "KHIDI" },
       { name: "Busan EDC Wellness Center Construction", client: "K-Water" },
       { name: "2021 Worker Health Center App & IT System Enhancement", client: "KOSHA" },
+      {
+        name: "2021 Operation and Maintenance of the Smart Medical Guidance System",
+        client: "National Medical Center",
+      },
       { name: "Smart Hospital Leading Model Development", client: "Ministry of Health & Welfare" },
       { name: "2020 Worker Health Center App & IT System Enhancement", client: "KOSHA" },
       { name: "2020 Mongolia Post-Care System Operation", client: "KHIDI" },
