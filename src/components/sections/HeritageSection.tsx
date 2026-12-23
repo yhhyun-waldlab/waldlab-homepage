@@ -579,7 +579,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "DrugInfo (Pharmaceutical Information System)", client: "BIT Computer" },
       { name: "CRM-linked DM Automation & Dispatch System", client: "DM Plus" },
       { name: "Gyeonggi Southern Auto Parts Industry-Academia Network", client: "Osan University" },
-      { name: "E-Sourcing One-Stop Process via Multi-Criteria Decision Analysis", client: "bitacademy" },
+      { name: "E-Sourcing One-Stop Process via Multi-Criteria Decision Analysis", client: "BIT Academy" },
       { name: "Parking & Hospitality Management System", client: "COMS" },
     ],
   },
