@@ -41,7 +41,9 @@ interface HeritageTimelineItem {
   logoAlt?: string;
   /** @deprecated use logoVariant */
   logoCompact?: boolean;
-  logoVariant?: "koica" | "escap" | "bit" | "gov";
+  logoVariant?: "koica" | "escap" | "bit" | "gov" | "kumjeung" | "chang" | "wald";
+  /** Dark artwork → light on badge (brightness/invert) */
+  logoTone?: "light";
 }
 
 function timelineYearColorDesktop(item: HeritageTimelineItem): string {
@@ -94,7 +96,16 @@ function timelineDotMobile(item: HeritageTimelineItem): { background: string; bo
   };
 }
 
-function timelineLogoVariant(item: HeritageTimelineItem): "koica" | "escap" | "bit" | "gov" {
+type TimelineLogoVariant =
+  | "koica"
+  | "escap"
+  | "bit"
+  | "gov"
+  | "kumjeung"
+  | "chang"
+  | "wald";
+
+function timelineLogoVariant(item: HeritageTimelineItem): TimelineLogoVariant {
   if (item.logoVariant) return item.logoVariant;
   if (item.logoCompact) return "koica";
   return "bit";
@@ -119,23 +130,33 @@ function timelineLogoBadgeClassName(layout: "desktop" | "mobile"): string {
 }
 
 function timelineLogoImgClass(
-  variant: "bit" | "koica" | "escap" | "gov",
+  variant: TimelineLogoVariant,
   layout: "desktop" | "mobile",
+  tone?: HeritageTimelineItem["logoTone"],
 ): string {
-  const maxW =
-    variant === "bit"
-      ? layout === "desktop"
-        ? "max-w-[88px]"
-        : "max-w-[96px]"
-      : variant === "koica"
-        ? layout === "desktop"
-          ? "max-w-[40px]"
-          : "max-w-[44px]"
-        : layout === "desktop"
-          ? "max-w-[52px]"
-          : "max-w-[56px]";
-  const block = layout === "mobile" && variant === "bit" ? "block " : "";
-  return `${block}${TIMELINE_LOGO_INNER_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
+  const maxW = (() => {
+    switch (variant) {
+      case "bit":
+      case "wald":
+        return layout === "desktop" ? "max-w-[88px]" : "max-w-[96px]";
+      case "koica":
+        return layout === "desktop" ? "max-w-[40px]" : "max-w-[44px]";
+      case "escap":
+        return layout === "desktop" ? "max-w-[52px]" : "max-w-[56px]";
+      case "kumjeung":
+        return layout === "desktop" ? "max-w-[76px]" : "max-w-[82px]";
+      case "chang":
+        return layout === "desktop" ? "max-w-[84px]" : "max-w-[90px]";
+      default:
+        return layout === "desktop" ? "max-w-[88px]" : "max-w-[96px]";
+    }
+  })();
+  const toneCls = tone === "light" ? "brightness-0 invert " : "";
+  const block =
+    layout === "mobile" && (variant === "bit" || variant === "wald")
+      ? "block "
+      : "";
+  return `${toneCls}${block}${TIMELINE_LOGO_INNER_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
 }
 
 /** PNG canvas has large margins — zoom inside same footprint as BIT / KOICA badges */
@@ -239,7 +260,11 @@ function HeritageTimelineLabels({
             <TimelineLogoImage
               src={item.logoSrc}
               alt={item.logoAlt ?? ""}
-              className={timelineLogoImgClass(timelineLogoVariant(item), layout)}
+              className={timelineLogoImgClass(
+                timelineLogoVariant(item),
+                layout,
+                item.logoTone,
+              )}
             />
           )}
         </TimelineLogoBadge>
@@ -723,9 +748,39 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
       logoAlt: "UN ESCAP",
       logoVariant: "escap",
     },
-    { year: "2017~", title: t("heritage.tl5Title"), org: t("heritage.tl5Org"), desc: t("heritage.tl5Desc"), side: "bottom" },
-    { year: "2022", title: t("heritage.tl6Title"), org: t("heritage.tl6Org"), desc: t("heritage.tl6Desc"), side: "top"    },
-    { year: "2024~", title: t("heritage.tl7Title"), org: t("heritage.tl7Org"), desc: t("heritage.tl7Desc"), side: "bottom", highlight: true },
+    {
+      year: "2017~",
+      title: t("heritage.tl5Title"),
+      org: t("heritage.tl5Org"),
+      desc: t("heritage.tl5Desc"),
+      side: "bottom",
+      logoSrc: "/brand/kumjeungindustrial.png",
+      logoAlt: "금정산업",
+      logoVariant: "kumjeung",
+    },
+    {
+      year: "2022",
+      title: t("heritage.tl6Title"),
+      org: t("heritage.tl6Org"),
+      desc: t("heritage.tl6Desc"),
+      side: "top",
+      logoSrc: "/brand/changhealthcare.png",
+      logoAlt: "창헬스케어",
+      logoVariant: "chang",
+      logoTone: "light",
+    },
+    {
+      year: "2024~",
+      title: t("heritage.tl7Title"),
+      org: t("heritage.tl7Org"),
+      desc: t("heritage.tl7Desc"),
+      side: "bottom",
+      highlight: true,
+      logoSrc: "/brand/logo-horizontal.svg",
+      logoAlt: "Wald Lab",
+      logoVariant: "wald",
+      logoTone: "light",
+    },
   ];
 
   /* ── 글로벌 프로젝트 ─────────────────────────────────────────────── */
