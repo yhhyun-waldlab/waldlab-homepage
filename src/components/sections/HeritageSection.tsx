@@ -105,11 +105,18 @@ const LOGO_BADGE_STYLE = {
   border: "1px solid rgba(116,198,157,0.16)",
 } as const;
 
-/** Top + bottom timeline logos — unified ~20px (h-5) */
-const TIMELINE_LOGO_H = "h-5";
+/** Inner logo graphic height (all timeline badges share the same slot) */
+const TIMELINE_LOGO_INNER_H = "h-5";
+const TIMELINE_LOGO_BADGE_PAD = "px-1.5 py-1";
+const TIMELINE_LOGO_BADGE_MIN_H = "min-h-[30px]";
 
 const LOGO_IMG_OPACITY =
   "object-contain opacity-70 hover:opacity-100 hover:brightness-125 transition-all duration-200";
+
+function timelineLogoBadgeClassName(layout: "desktop" | "mobile"): string {
+  const core = `inline-flex items-center justify-center rounded-md ${TIMELINE_LOGO_BADGE_PAD} ${TIMELINE_LOGO_BADGE_MIN_H}`;
+  return layout === "desktop" ? `mx-auto mt-1.5 mb-4 ${core}` : `mb-1.5 ${core}`;
+}
 
 function timelineLogoImgClass(
   variant: "bit" | "koica" | "escap" | "gov",
@@ -124,16 +131,36 @@ function timelineLogoImgClass(
         ? layout === "desktop"
           ? "max-w-[40px]"
           : "max-w-[44px]"
-        : variant === "gov"
-          ? layout === "desktop"
-            ? "max-w-[72px]"
-            : "max-w-[78px]"
-          : layout === "desktop"
-            ? "max-w-[52px]"
-            : "max-w-[56px]";
-  const govCrop = variant === "gov" ? "scale-[1.14] origin-center " : "";
+        : layout === "desktop"
+          ? "max-w-[52px]"
+          : "max-w-[56px]";
   const block = layout === "mobile" && variant === "bit" ? "block " : "";
-  return `${block}${govCrop}${TIMELINE_LOGO_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
+  return `${block}${TIMELINE_LOGO_INNER_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
+}
+
+/** PNG canvas has large margins — zoom inside same footprint as BIT / KOICA badges */
+function TimelineGovLogo({
+  src,
+  alt,
+  layout,
+}: {
+  src: string;
+  alt: string;
+  layout: "desktop" | "mobile";
+}) {
+  const frameW =
+    layout === "desktop" ? "w-[88px] max-w-[88px]" : "w-[96px] max-w-[96px]";
+  return (
+    <span
+      className={`inline-flex ${TIMELINE_LOGO_INNER_H} shrink-0 items-center justify-center overflow-hidden ${frameW}`}
+    >
+      <TimelineLogoImage
+        src={src}
+        alt={alt}
+        className={`${TIMELINE_LOGO_INNER_H} w-auto min-w-[280px] max-w-none shrink-0 origin-center scale-[3.2] ${LOGO_IMG_OPACITY}`}
+      />
+    </span>
+  );
 }
 
 function TimelineLogoBadge({
@@ -144,15 +171,8 @@ function TimelineLogoBadge({
   children: ReactNode;
 }) {
   return (
-    <span
-      className={
-        layout === "desktop"
-          ? "mx-auto mt-1.5 mb-4 inline-flex items-center justify-center overflow-hidden rounded-md px-1 py-0.5"
-          : "mb-1.5 inline-flex items-center justify-center overflow-hidden rounded-md px-1 py-0.5"
-      }
-      style={LOGO_BADGE_STYLE}
-    >
-      {children}
+    <span className={timelineLogoBadgeClassName(layout)} style={LOGO_BADGE_STYLE}>
+      <span className="inline-flex items-center justify-center">{children}</span>
     </span>
   );
 }
@@ -209,22 +229,27 @@ function HeritageTimelineLabels({
       </div>
       {item.logoSrc ? (
         <TimelineLogoBadge layout={layout}>
-          <TimelineLogoImage
-            src={item.logoSrc}
-            alt={item.logoAlt ?? ""}
-            className={timelineLogoImgClass(timelineLogoVariant(item), layout)}
-          />
+          {item.logoVariant === "gov" ? (
+            <TimelineGovLogo
+              src={item.logoSrc}
+              alt={item.logoAlt ?? ""}
+              layout={layout}
+            />
+          ) : (
+            <TimelineLogoImage
+              src={item.logoSrc}
+              alt={item.logoAlt ?? ""}
+              className={timelineLogoImgClass(timelineLogoVariant(item), layout)}
+            />
+          )}
         </TimelineLogoBadge>
       ) : reserveLogoSlot ? (
         <span
-          className={
-            layout === "desktop"
-              ? "mx-auto mt-1.5 mb-4 inline-flex items-center justify-center rounded-md px-1 py-0.5 invisible"
-              : "hidden"
-          }
+          className={`${timelineLogoBadgeClassName(layout)} invisible`}
+          style={LOGO_BADGE_STYLE}
           aria-hidden
         >
-          <span className="inline-block h-5 w-0 shrink-0" />
+          <span className={`inline-block ${TIMELINE_LOGO_INNER_H} w-0 shrink-0`} />
         </span>
       ) : null}
     </>
