@@ -776,7 +776,7 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
       desc: t("heritage.tl7Desc"),
       side: "bottom",
       highlight: true,
-      logoSrc: "/brand/logo-horizontal.svg",
+      logoSrc: "/brand/logo-horizontal.png",
       logoAlt: "Wald Lab",
       logoVariant: "wald",
       logoTone: "light",
