@@ -41,7 +41,15 @@ interface HeritageTimelineItem {
   logoAlt?: string;
   /** @deprecated use logoVariant */
   logoCompact?: boolean;
-  logoVariant?: "koica" | "escap" | "bit" | "gov" | "kumjeung" | "chang" | "wald";
+  logoVariant?:
+    | "koica"
+    | "escap"
+    | "bit"
+    | "gov"
+    | "kumjeung"
+    | "chang"
+    | "wald"
+    | "coms";
   /** Dark artwork → light on badge (brightness/invert) */
   logoTone?: "light";
 }
@@ -103,7 +111,8 @@ type TimelineLogoVariant =
   | "gov"
   | "kumjeung"
   | "chang"
-  | "wald";
+  | "wald"
+  | "coms";
 
 function timelineLogoVariant(item: HeritageTimelineItem): TimelineLogoVariant {
   if (item.logoVariant) return item.logoVariant;
@@ -123,6 +132,9 @@ const TIMELINE_LOGO_BADGE_MIN_H = "min-h-[30px]";
 
 const LOGO_IMG_OPACITY =
   "object-contain opacity-70 hover:opacity-100 hover:brightness-125 transition-all duration-200";
+/** invert 로고: hover 시 brightness 유틸이 invert를 덮어 색이 바뀌므로 opacity만 올림 */
+const LOGO_IMG_OPACITY_ON_DARK =
+  "object-contain brightness-0 invert opacity-70 hover:opacity-100 transition-all duration-200";
 
 function timelineLogoBadgeClassName(layout: "desktop" | "mobile"): string {
   const core = `inline-flex items-center justify-center rounded-md ${TIMELINE_LOGO_BADGE_PAD} ${TIMELINE_LOGO_BADGE_MIN_H}`;
@@ -147,16 +159,18 @@ function timelineLogoImgClass(
         return layout === "desktop" ? "max-w-[76px]" : "max-w-[82px]";
       case "chang":
         return layout === "desktop" ? "max-w-[84px]" : "max-w-[90px]";
+      case "coms":
+        return layout === "desktop" ? "max-w-[42px]" : "max-w-[46px]";
       default:
         return layout === "desktop" ? "max-w-[88px]" : "max-w-[96px]";
     }
   })();
-  const toneCls = tone === "light" ? "brightness-0 invert " : "";
+  const visualCls = tone === "light" ? LOGO_IMG_OPACITY_ON_DARK : LOGO_IMG_OPACITY;
   const block =
     layout === "mobile" && (variant === "bit" || variant === "wald")
       ? "block "
       : "";
-  return `${toneCls}${block}${TIMELINE_LOGO_INNER_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
+  return `${block}${TIMELINE_LOGO_INNER_H} w-auto ${maxW} ${visualCls}`;
 }
 
 /** PNG canvas has large margins — zoom inside same footprint as BIT / KOICA badges */
@@ -707,7 +721,16 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
 
   /* ── 커리어 타임라인 ────────────────────────────────────────────── */
   const TIMELINE: HeritageTimelineItem[] = [
-    { year: "1998~2002", title: t("heritage.tl0Title"), org: t("heritage.tl0Org"), desc: t("heritage.tl0Desc"), side: "top"    },
+    {
+      year: "1998~2002",
+      title: t("heritage.tl0Title"),
+      org: t("heritage.tl0Org"),
+      desc: t("heritage.tl0Desc"),
+      side: "top",
+      logoSrc: "/images/coms.png",
+      logoAlt: "COM's",
+      logoVariant: "coms",
+    },
     {
       year: "2003~2022",
       title: t("heritage.tl1Title"),
