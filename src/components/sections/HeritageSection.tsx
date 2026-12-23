@@ -41,7 +41,7 @@ interface HeritageTimelineItem {
   logoAlt?: string;
   /** @deprecated use logoVariant */
   logoCompact?: boolean;
-  logoVariant?: "koica" | "escap" | "bit";
+  logoVariant?: "koica" | "escap" | "bit" | "gov";
 }
 
 function timelineYearColorDesktop(item: HeritageTimelineItem): string {
@@ -94,7 +94,7 @@ function timelineDotMobile(item: HeritageTimelineItem): { background: string; bo
   };
 }
 
-function timelineLogoVariant(item: HeritageTimelineItem): "koica" | "escap" | "bit" {
+function timelineLogoVariant(item: HeritageTimelineItem): "koica" | "escap" | "bit" | "gov" {
   if (item.logoVariant) return item.logoVariant;
   if (item.logoCompact) return "koica";
   return "bit";
@@ -112,7 +112,7 @@ const LOGO_IMG_OPACITY =
   "object-contain opacity-70 hover:opacity-100 hover:brightness-125 transition-all duration-200";
 
 function timelineLogoImgClass(
-  variant: "bit" | "koica" | "escap",
+  variant: "bit" | "koica" | "escap" | "gov",
   layout: "desktop" | "mobile",
 ): string {
   const maxW =
@@ -124,11 +124,16 @@ function timelineLogoImgClass(
         ? layout === "desktop"
           ? "max-w-[40px]"
           : "max-w-[44px]"
-        : layout === "desktop"
-          ? "max-w-[52px]"
-          : "max-w-[56px]";
+        : variant === "gov"
+          ? layout === "desktop"
+            ? "max-w-[72px]"
+            : "max-w-[78px]"
+          : layout === "desktop"
+            ? "max-w-[52px]"
+            : "max-w-[56px]";
+  const govCrop = variant === "gov" ? "scale-[1.14] origin-center " : "";
   const block = layout === "mobile" && variant === "bit" ? "block " : "";
-  return `${block}${TIMELINE_LOGO_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
+  return `${block}${govCrop}${TIMELINE_LOGO_H} w-auto ${maxW} ${LOGO_IMG_OPACITY}`;
 }
 
 function TimelineLogoBadge({
@@ -142,8 +147,8 @@ function TimelineLogoBadge({
     <span
       className={
         layout === "desktop"
-          ? "mx-auto mt-1.5 mb-4 inline-flex items-center justify-center rounded-md px-1 py-0.5"
-          : "mb-1.5 inline-flex items-center justify-center rounded-md px-1 py-0.5"
+          ? "mx-auto mt-1.5 mb-4 inline-flex items-center justify-center overflow-hidden rounded-md px-1 py-0.5"
+          : "mb-1.5 inline-flex items-center justify-center overflow-hidden rounded-md px-1 py-0.5"
       }
       style={LOGO_BADGE_STYLE}
     >
@@ -673,7 +678,16 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
       logoAlt: "KOICA",
       logoVariant: "koica",
     },
-    { year: "2010", title: t("heritage.tl3Title"), org: t("heritage.tl3Org"), desc: t("heritage.tl3Desc"), side: "bottom" },
+    {
+      year: "2010",
+      title: t("heritage.tl3Title"),
+      org: t("heritage.tl3Org"),
+      desc: t("heritage.tl3Desc"),
+      side: "bottom",
+      logoSrc: "/brand/gov-symbol.png",
+      logoAlt: "대한민국정부",
+      logoVariant: "gov",
+    },
     {
       year: "2015",
       title: t("heritage.tl4Title"),
