@@ -439,7 +439,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "안양시 정신보건센터 화상상담시스템", client: "안양시" },
       { name: "연세대 의과대학 의료기관 감염인 상담 시스템", client: "연세대 의료원 산학협력단" },
       { name: "보건복지부 검체검사 적정성 평가시스템", client: "보건복지부" },
-      { name: "의료-IT 융합산업육성 인프라 구축 (원격진료)", client: "순창군" },
+      { name: "의료-IT 융합산업육성 인프라 정책 및 인프라 기반 연구(원격진료)", client: "순창군" },
     ],
   },
   {
@@ -568,7 +568,10 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "Anyang Mental Health Center Video Counseling System", client: "Anyang City" },
       { name: "Yonsei Univ. Medical School HIV Counseling System", client: "Yonsei University Medical Center" },
       { name: "MOHW Specimen Inspection Adequacy Evaluation System", client: "Ministry of Health & Welfare" },
-      { name: "Medical-IT Convergence Infrastructure (Telemedicine)", client: "Sunchang County" },
+      {
+        name: "Medical-IT Convergence Infrastructure Policy & Infrastructure Research (Telemedicine)",
+        client: "Sunchang County",
+      },
     ],
   },
   {
