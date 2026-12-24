@@ -386,7 +386,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "브라질 아마존 현지 수출형 스마트 의료선 개발", client: "산업통상자원부" },
       { name: "2016년 몽골 사후관리 센터 구축", client: "한국보건산업진흥원" },
       { name: "2016년 근로자건강센터 헬스존 설치·운영", client: "한국산업안전보건공단" },
-      { name: "2015 의료-IT 융합산업육성 인프라 구축지원 사업(고도화)", client: "순창군" },
+      { name: "2015 의료-IT 융합산업육성 인프라 구축지원 사업", client: "순창군" },
       { name: "조선대병원-청산도 마을회관 원격 화상상담 시스템 구축", client: "농림축산부" },
       { name: "글로벌 CSR사업 - 기술학교 (캄보디아)", client: "KOTRA" },
       { name: "원양선박 원격의료지원 시범사업", client: "해양수산부" },
@@ -513,7 +513,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "2016 Mongolia Post-Care Center Construction", client: "KHIDI" },
       { name: "2016 Worker Health Center Health Zone Setup", client: "KOSHA" },
       {
-        name: "2015 Medical-IT Convergence Industry Infrastructure Development Project (Advancement)",
+        name: "2015 Medical-IT Convergence Industry Infrastructure Development Project",
         client: "Sunchang County",
       },
       { name: "Remote Video Consultation System - Chosun Univ. Hospital to Cheongsando", client: "Ministry of Agriculture" },
