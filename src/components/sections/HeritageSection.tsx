@@ -470,7 +470,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "SafeEntry - Pre-assignment Worker Health Screening System", client: "Wald Lab Inc. · BangsilSoft" },
       {
         name: "Autonomous Safety Solution PMIS Diagnostic Kit",
-        client: "KEPCO · Korea Electric Power Research Institute",
+        client: "KEPCO Research Institute",
       },
       { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
       { name: "SafePaws - Animal Care System", client: "Wald Lab Inc." },
