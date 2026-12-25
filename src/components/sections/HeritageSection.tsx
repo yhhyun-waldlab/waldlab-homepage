@@ -344,6 +344,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "SafeLync 원격의료시스템", client: "㈜발트랩" },
       { name: "SafeSync 산업 현장 근로자 건강관리 시스템", client: "㈜발트랩" },
       { name: "SafeEntry 근로자 배치 전 건강진단 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
+      { name: "자율안전 솔루션 PMIS 진단키트", client: "한국전력공사 전력연구원" },
       { name: "SafeStep 만성질환 관리 시스템", client: "㈜발트랩" },
       { name: "SafePaws 동물 케어 시스템", client: "㈜발트랩" },
     ],
@@ -467,6 +468,10 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "SafeLync - Telemedicine System", client: "Wald Lab Inc." },
       { name: "SafeSync - Industrial Worker Health Management System", client: "Wald Lab Inc." },
       { name: "SafeEntry - Pre-assignment Worker Health Screening System", client: "Wald Lab Inc. · BangsilSoft" },
+      {
+        name: "Autonomous Safety Solution PMIS Diagnostic Kit",
+        client: "KEPCO · Korea Electric Power Research Institute",
+      },
       { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
       { name: "SafePaws - Animal Care System", client: "Wald Lab Inc." },
     ],
