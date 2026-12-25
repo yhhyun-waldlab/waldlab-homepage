@@ -801,7 +801,7 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
   /* ── 핵심 수치 ─────────────────────────────────────────────────── */
   const KEY_STATS = [
     { target: 25,  suffix: t("heritage.stat0Suffix"), label: t("heritage.stat0Label"), sub: t("heritage.stat0Sub"), duration: 1800 },
-    { target: 65,  suffix: t("heritage.stat1Suffix"), label: t("heritage.stat1Label"), sub: t("heritage.stat1Sub"), duration: 1600 },
+    { target: 66,  suffix: t("heritage.stat1Suffix"), label: t("heritage.stat1Label"), sub: t("heritage.stat1Sub"), duration: 1600 },
     { target: 673, suffix: t("heritage.stat2Suffix"), label: t("heritage.stat2Label"), sub: t("heritage.stat2Sub"), duration: 2200 },
     { target: 7,   suffix: t("heritage.stat3Suffix"), label: t("heritage.stat3Label"), sub: t("heritage.stat3Sub"), duration: 1200 },
   ];
