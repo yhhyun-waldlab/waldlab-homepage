@@ -233,7 +233,7 @@
     "services": {
       "safelync":    "SafeLync · Telemedicine",
       "safesync":    "SafeSync · Workplace Health Monitoring",
-      "safeentry":   "SafeEntry · Pre-assignment Health Check",
+      "safeentry":   "SafeEntry · Pre-Placement Occupational Health Examination",
       "safestep":       "SafeStep · Continuous Health Management",
       "safestepcenter": "SafeStep Center · Clinic Management",
       "safepaws":       "SafePaws · Animal Care",
@@ -400,7 +400,7 @@
           "id": "02",
           "route": "SafeLync ← SafeEntry",
           "channel": "TRIGGER: entry_health_anomaly_detected",
-          "title": "Entry screening to SafeLync",
+          "title": "Pre-placement examination to SafeLync",
           "desc": "When SafeEntry flags an anomaly, data is passed via SafeSync so a SafeLync care channel can open."
         },
         "sync": {
@@ -612,10 +612,10 @@
     },
     "hero": {
       "badgeArticle": "OSH Act, Article 130",
-      "titleLine1": "Pre-assignment Health Checks,",
+      "titleLine1": "Pre-Placement Occupational Health Examinations,",
       "titleHighlight": "On-site in",
       "titleTime": "within 2 min",
-      "desc1": "Fulfill your legal pre-assignment health check obligation with SafeEntry.",
+      "desc1": "Fulfill your legal pre-placement occupational health examination obligation with SafeEntry.",
       "desc2": "From BP, temperature, and alcohol measurement to auto-reporting—",
       "desc3": "SafeEntry helps employers meet statutory obligations.",
       "ctaPrimary": "Request a Demo",
@@ -647,8 +647,8 @@
     "legal": {
       "sectionBadge": "Legal Obligations & Exemptions",
       "titleLine1": "What Employers Must Know",
-      "titleLine2": "Pre-assignment Health Check Program",
-      "intro1": "Under the OSH Act Enforcement Rules revised in June 2024, the pre-assignment health check program has been strengthened.",
+      "titleLine2": "Pre-Placement Occupational Health Examination Program",
+      "intro1": "Under the OSH Act Enforcement Rules revised in June 2024, the pre-placement occupational health examination program has been strengthened.",
       "intro2": "If requirements are not met, legal responsibility is imposed on the employer.",
       "cards": {
         "employer": {
@@ -678,7 +678,7 @@
             "1": "Report within 30 days from the date the health check is conducted",
             "2": "Notify results to workers and the employer",
             "3": "Submit to the Minister of Employment and Labor (local offices)",
-            "4": "From 2025.1.1, pre-assignment checks are also included"
+            "4": "From 2025.1.1, pre-placement occupational health examinations are also included"
           }
         }
       },
@@ -687,8 +687,8 @@
         "leftHeading": "7 special hazardous substances — 6 months",
         "leftHazards": "N,N-Dimethylacetamide · Dimethylformamide · Benzene · 1,1,2,2-Tetrachloroethane · Carbon tetrachloride · Acrylonitrile · Vinyl chloride",
         "rightHeading": "Other 174 hazardous substances — 12 months",
-        "rightDesc1": "Calculated based on the assignment date; recognized when a copy of the health check results is submitted.",
-        "rightDesc2": "Includes pre-assignment, special, periodic, and temporary health checks."
+        "rightDesc1": "Calculated based on the assignment date; recognized when a copy of the occupational health examination results is submitted.",
+        "rightDesc2": "Includes pre-placement, special, periodic, and temporary occupational health examinations."
       }
     },
     "mockup": {
@@ -756,7 +756,7 @@
       "beforeLabel": "Without SafeEntry",
       "before": {
         "items": {
-          "1": "Manual health check record management → risk of loss or errors",
+          "1": "Manual pre-placement examination record management → risk of loss or errors",
           "2": "Manual exemption period calculation → risk of omissions",
           "3": "Individually tracking the 30-day reporting deadline → risk of administrative penalties",
           "4": "Exclusion criteria vary by manager → inconsistent decisions",
@@ -889,7 +889,7 @@
       "excerpt": "We have completed the trademark application for our industrial safety solution, SafeEntry.",
       "date": "Mar 2026",
       "detailTitle": "SafeEntry trademark application completed",
-      "detailP1": "Wald Lab Inc. (the \"Company\") has completed the trademark application for SafeEntry, its pre-placement occupational health screening solution for industrial sites.",
+      "detailP1": "Wald Lab Inc. (the \"Company\") has completed the trademark application for SafeEntry, its pre-placement occupational health examination solution for industrial sites.",
       "detailP2": "This step strengthens legal protection of our service brand and lays the groundwork for delivering consistent quality and trust to customers and partners.",
       "detailP3": "We will continue to invest in intellectual property management as we expand innovative healthcare and industrial safety offerings."
     },
