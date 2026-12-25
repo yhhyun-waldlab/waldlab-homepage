@@ -469,7 +469,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "SafeSync - Industrial Worker Health Management System", client: "Wald Lab Inc." },
       { name: "SafeEntry - Pre-assignment Worker Health Screening System", client: "Wald Lab Inc. · BangsilSoft" },
       {
-        name: "Autonomous Safety Solution PMIS Diagnostic Kit",
+        name: "Self-Directed Safety Solution: PMIS-Based Health Assessment Kit",
         client: "KEPCO Research Institute",
       },
       { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
