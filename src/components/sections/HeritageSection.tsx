@@ -490,7 +490,7 @@ const DOMESTIC_PROJECTS_EN = [
         title: "Standalone Solutions · External Engagements (2)",
         items: [
           {
-            name: "SafeEntry - Pre-assignment Worker Health Screening System",
+            name: "SafeEntry – Pre-Placement Occupational Health Examination System",
             client: "Wald Lab Inc. · BangsilSoft",
           },
           {
