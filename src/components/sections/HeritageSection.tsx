@@ -479,11 +479,11 @@ const DOMESTIC_PROJECTS_EN = [
         title: "SafeWay-Based In-House Solutions (5)",
         note: "Organically connected on the SafeWay platform to address every domain",
         items: [
-          { name: "SafeWay - Healthcare Foundation Platform", client: "Wald Lab Inc." },
-          { name: "SafeLync - Telemedicine System", client: "Wald Lab Inc." },
-          { name: "SafeSync - Industrial Worker Health Management System", client: "Wald Lab Inc." },
-          { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
-          { name: "SafePaws - Animal Care System", client: "Wald Lab Inc." },
+          { name: "SafeWay – Healthcare Foundation Platform", client: "Wald Lab Inc." },
+          { name: "SafeLync – Telemedicine System", client: "Wald Lab Inc." },
+          { name: "SafeSync – Industrial Worker Health Management System", client: "Wald Lab Inc." },
+          { name: "SafeStep – Chronic Disease Management System", client: "Wald Lab Inc." },
+          { name: "SafePaws – Animal Care System", client: "Wald Lab Inc." },
         ],
       },
       {

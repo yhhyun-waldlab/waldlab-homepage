@@ -231,12 +231,12 @@
       "submitting": "Submitting..."
     },
     "services": {
-      "safelync":    "SafeLync · Telemedicine",
-      "safesync":    "SafeSync · Workplace Health Monitoring",
-      "safeentry":   "SafeEntry · Pre-Placement Occupational Health Examination",
-      "safestep":       "SafeStep · Continuous Health Management",
-      "safestepcenter": "SafeStep Center · Clinic Management",
-      "safepaws":       "SafePaws · Animal Care",
+      "safelync":    "SafeLync – Telemedicine",
+      "safesync":    "SafeSync – Workplace Health Monitoring",
+      "safeentry":   "SafeEntry – Pre-Placement Occupational Health Examination",
+      "safestep":       "SafeStep – Continuous Health Management",
+      "safestepcenter": "SafeStep Center – Clinic Management",
+      "safepaws":       "SafePaws – Animal Care",
       "consulting":     "Consulting & Other"
     },
     "errors": {
@@ -261,7 +261,7 @@
   "safesyncPage": {
     "nav": { "services": "Services", "contact": "Contact" },
     "hero": {
-      "badge1": "SafeSync · Continuous Worker Health Management",
+      "badge1": "SafeSync – Continuous Worker Health Management",
       "badge2": "Inherits WorkCare 7-Domain Health Management Logic",
       "title1": "Your Company's Medical Office,",
       "title2": "Now on Your Smartphone",
@@ -367,7 +367,7 @@
   "safelyncPage": {
     "nav": { "services": "Services", "contact": "Contact" },
     "hero": {
-      "badge": "SafeLync · Telemedicine Platform",
+      "badge": "SafeLync – Telemedicine Platform",
       "badgeStandard": "International Standards-Based Architecture",
       "title1": "Anywhere, Safely",
       "title2": "Connecting Patients & Providers",

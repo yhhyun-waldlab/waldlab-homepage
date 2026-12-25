@@ -231,12 +231,12 @@
       "submitting": "접수 중..."
     },
     "services": {
-      "safelync": "SafeLync · 원격의료",
-      "safesync": "SafeSync · 산업 현장 근로자 건강관리",
-      "safeentry": "SafeEntry · 배치전 건강진단",
-      "safestep": "SafeStep · 상시 건강관리",
-      "safestepcenter": "SafeStep Center · 병원·센터 관리",
-      "safepaws": "SafePaws · 동물 케어",
+      "safelync": "SafeLync – 원격의료",
+      "safesync": "SafeSync – 산업 현장 근로자 건강관리",
+      "safeentry": "SafeEntry – 배치전 건강진단",
+      "safestep": "SafeStep – 상시 건강관리",
+      "safestepcenter": "SafeStep Center – 병원·센터 관리",
+      "safepaws": "SafePaws – 동물 케어",
       "consulting": "컨설팅 및 기타"
     },
     "errors": {
@@ -264,7 +264,7 @@
       "contact": "문의하기"
     },
     "hero": {
-      "badge1": "SafeSync · 근로자 상시 건강관리",
+      "badge1": "SafeSync – 근로자 상시 건강관리",
       "badge2": "공단 '어울림' 7대 보건관리 로직 계승",
       "title1": "스마트폰으로 들어온",
       "title2": "우리 회사 의무실",
@@ -435,7 +435,7 @@
       "contact": "문의하기"
     },
     "hero": {
-      "badge": "SafeLync · 원격의료 플랫폼",
+      "badge": "SafeLync – 원격의료 플랫폼",
       "badgeStandard": "국제 표준 기반 아키텍처",
       "title1": "어디서나, 안전하게",
       "title2": "의료진과 환자를 잇다",
