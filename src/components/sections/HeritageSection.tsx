@@ -339,14 +339,25 @@ const DOMESTIC_PROJECTS_KO = [
     period: "현재 ~ 2024",
     role: "PM / 설계 / 구현",
     slogan: "모든 영역 대응을 위해 SafeWay 플랫폼 위에서 유기적으로 연결",
-    items: [
-      { name: "SafeWay 헬스케어 기반 플랫폼", client: "㈜발트랩" },
-      { name: "SafeLync 원격의료시스템", client: "㈜발트랩" },
-      { name: "SafeSync 산업 현장 근로자 건강관리 시스템", client: "㈜발트랩" },
-      { name: "SafeEntry 근로자 배치 전 건강진단 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
-      { name: "자율안전 솔루션 PMIS 진단키트", client: "한국전력공사 전력연구원" },
-      { name: "SafeStep 만성질환 관리 시스템", client: "㈜발트랩" },
-      { name: "SafePaws 동물 케어 시스템", client: "㈜발트랩" },
+    sections: [
+      {
+        title: "SafeWay 기반 자체 솔루션 (5건)",
+        note: "모든 영역 대응을 위해 SafeWay 플랫폼 위에서 유기적으로 연결",
+        items: [
+          { name: "SafeWay 헬스케어 기반 플랫폼", client: "㈜발트랩" },
+          { name: "SafeLync 원격의료시스템", client: "㈜발트랩" },
+          { name: "SafeSync 산업 현장 근로자 건강관리 시스템", client: "㈜발트랩" },
+          { name: "SafeStep 만성질환 관리 시스템", client: "㈜발트랩" },
+          { name: "SafePaws 동물 케어 시스템", client: "㈜발트랩" },
+        ],
+      },
+      {
+        title: "독립 솔루션 · 외부 수행 과제 (2건)",
+        items: [
+          { name: "SafeEntry 근로자 배치 전 건강진단 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
+          { name: "자율안전 솔루션 PMIS 진단키트", client: "한국전력공사 전력연구원" },
+        ],
+      },
     ],
   },
   {
@@ -463,17 +474,31 @@ const DOMESTIC_PROJECTS_EN = [
     period: "Present ~ 2024",
     role: "PM / Design / Build",
     slogan: "Organically connected on the SafeWay platform to address every domain",
-    items: [
-      { name: "SafeWay - Healthcare Foundation Platform", client: "Wald Lab Inc." },
-      { name: "SafeLync - Telemedicine System", client: "Wald Lab Inc." },
-      { name: "SafeSync - Industrial Worker Health Management System", client: "Wald Lab Inc." },
-      { name: "SafeEntry - Pre-assignment Worker Health Screening System", client: "Wald Lab Inc. · BangsilSoft" },
+    sections: [
       {
-        name: "Self-Directed Safety Solution: PMIS-Based Health Assessment Kit",
-        client: "KEPCO Research Institute",
+        title: "SafeWay-Based In-House Solutions (5)",
+        note: "Organically connected on the SafeWay platform to address every domain",
+        items: [
+          { name: "SafeWay - Healthcare Foundation Platform", client: "Wald Lab Inc." },
+          { name: "SafeLync - Telemedicine System", client: "Wald Lab Inc." },
+          { name: "SafeSync - Industrial Worker Health Management System", client: "Wald Lab Inc." },
+          { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
+          { name: "SafePaws - Animal Care System", client: "Wald Lab Inc." },
+        ],
       },
-      { name: "SafeStep - Chronic Disease Management System", client: "Wald Lab Inc." },
-      { name: "SafePaws - Animal Care System", client: "Wald Lab Inc." },
+      {
+        title: "Standalone Solutions · External Engagements (2)",
+        items: [
+          {
+            name: "SafeEntry - Pre-assignment Worker Health Screening System",
+            client: "Wald Lab Inc. · BangsilSoft",
+          },
+          {
+            name: "Self-Directed Safety Solution: PMIS-Based Health Assessment Kit",
+            client: "KEPCO Research Institute",
+          },
+        ],
+      },
     ],
   },
   {
@@ -593,7 +618,49 @@ const DOMESTIC_PROJECTS_EN = [
   },
 ] as const;
 
-type ProjectGroup = { period: string; role: string; slogan: string; items: readonly { name: string; client: string }[] };
+type ProjectItem = { name: string; client: string };
+type ProjectSubsection = {
+  title: string;
+  note?: string;
+  items: readonly ProjectItem[];
+};
+type ProjectGroup = {
+  period: string;
+  role: string;
+  slogan: string;
+  items?: readonly ProjectItem[];
+  sections?: readonly ProjectSubsection[];
+};
+
+function projectGroupItemCount(group: ProjectGroup): number {
+  if (group.sections) {
+    return group.sections.reduce((sum, section) => sum + section.items.length, 0);
+  }
+  return group.items?.length ?? 0;
+}
+
+function ProjectItemsGrid({ items }: { items: readonly ProjectItem[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+      {items.map((item, j) => (
+        <div key={j} className="flex items-start gap-2">
+          <span
+            className="w-1 h-1 rounded-full flex-shrink-0 self-center"
+            style={{ background: "rgba(130,201,30,0.5)" }}
+          />
+          <div className="min-w-0">
+            <span className="text-[12px] leading-snug" style={{ color: "rgba(255,255,255,0.82)" }}>
+              {item.name}
+            </span>
+            <span className="ml-1.5 text-[10px]" style={{ color: "rgba(116,198,157,0.45)" }}>
+              {item.client}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /* ── 수행실적 아코디언 아이템 ────────────────────────────────────────── */
 function ProjectAccordion({ groups, t }: { groups: readonly ProjectGroup[]; t: (k: string) => string }) {
@@ -661,13 +728,15 @@ function ProjectAccordion({ groups, t }: { groups: readonly ProjectGroup[]; t: (
                 >
                   {group.role}
                 </span>
-                <span className="text-[11px] truncate" style={{ color: "rgba(116,198,157,0.4)" }}>
-                  {group.slogan}
-                </span>
+                {!group.sections ? (
+                  <span className="text-[11px] truncate" style={{ color: "rgba(116,198,157,0.4)" }}>
+                    {group.slogan}
+                  </span>
+                ) : null}
               </div>
               <div className="flex items-center gap-2 flex-shrink-0 ml-3">
                 <span className="text-[10px] font-bold" style={{ color: "rgba(116,198,157,0.5)" }}>
-                  {group.items.length}건
+                  {projectGroupItemCount(group)}건
                 </span>
                 <ChevronDown
                   size={14}
@@ -684,24 +753,34 @@ function ProjectAccordion({ groups, t }: { groups: readonly ProjectGroup[]; t: (
             {isOpen && (
               <div className="px-5 pb-4">
                 <div className="border-t pt-3" style={{ borderColor: "rgba(116,198,157,0.1)" }}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
-                    {group.items.map((item, j) => (
-                      <div key={j} className="flex items-start gap-2">
-                        <span
-                          className="w-1 h-1 rounded-full flex-shrink-0 self-center"
-                          style={{ background: "rgba(130,201,30,0.5)" }}
-                        />
-                        <div className="min-w-0">
-                          <span className="text-[12px] leading-snug" style={{ color: "rgba(255,255,255,0.82)" }}>
-                            {item.name}
-                          </span>
-                          <span className="ml-1.5 text-[10px]" style={{ color: "rgba(116,198,157,0.45)" }}>
-                            {item.client}
-                          </span>
+                  {group.sections ? (
+                    <div className="space-y-0">
+                      {group.sections.map((section, si) => (
+                        <div
+                          key={section.title}
+                          className={si > 0 ? "mt-4 pt-4 border-t" : undefined}
+                          style={si > 0 ? { borderColor: "rgba(116,198,157,0.12)" } : undefined}
+                        >
+                          <div className="mb-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                            <span
+                              className="text-[11px] font-semibold"
+                              style={{ color: "rgba(116,198,157,0.75)" }}
+                            >
+                              {section.title}
+                            </span>
+                            {section.note ? (
+                              <span className="text-[10px]" style={{ color: "rgba(116,198,157,0.42)" }}>
+                                {section.note}
+                              </span>
+                            ) : null}
+                          </div>
+                          <ProjectItemsGrid items={section.items} />
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ProjectItemsGrid items={group.items ?? []} />
+                  )}
                 </div>
               </div>
             )}
