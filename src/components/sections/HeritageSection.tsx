@@ -527,7 +527,7 @@ const DOMESTIC_PROJECTS_EN = [
     slogan: "Public integrity meets global scalability",
     items: [
       { name: "2019 Mongolia AfterCare System Operation", client: "KHIDI" },
-      { name: "SK E&C Health Management Solution Implementation (Access Control System Integration)", client: "ADT Caps (now SK Shieldus)" },
+      { name: "SK E&C Health Management Solution (Access Control Integration)", client: "ADT Caps (now SK Shieldus)" },
       { name: "2019 Worker Health Center App & IT System Enhancement", client: "KOSHA" },
       { name: "PHR-based Personalized Health Management System", client: "Ministry of Trade, Industry & Energy" },
       { name: "Cambodia Elderly Chronic Disease Response Study (Advisory)", client: "UN ESCAP" },
