@@ -610,7 +610,7 @@ const DOMESTIC_PROJECTS_EN = [
     slogan: "Foundation of a technical career",
     items: [
       { name: "DrugInfo (Pharmaceutical Information System)", client: "BIT Computer" },
-      { name: "CRM-linked DM Automation & Dispatch System", client: "DM Plus" },
+      { name: "CRM-Integrated Direct Mail Automation System", client: "DM Plus" },
       { name: "Gyeonggi Southern Auto Parts Industry-Academia Network", client: "Osan University" },
       { name: "E-Sourcing One-Stop Process via Multi-Criteria Decision Analysis", client: "BIT Academy" },
       { name: "Parking & Lodging Management Systems", client: "COMS" },
