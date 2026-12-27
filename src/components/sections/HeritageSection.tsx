@@ -534,7 +534,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "2018 Worker Health Center Integrated IT System Enhancement", client: "KOSHA" },
       { name: "2018 Mongolia Post-Care Center Operation", client: "KHIDI" },
       { name: "2018 Digital Healthcare Southeast Asia Roadshow (Vietnam · Indonesia)", client: "Ministry of Health & Welfare" },
-      { name: "2018 Factory Automation System (PMS)", client: "Geumjeong Industry" },
+      { name: "2018 Factory Automation System (PMS)", client: "Keumjeong Industry" },
       { name: "2017 Mongolia Post-Care Center Operation", client: "KHIDI" },
       { name: "Smart After-Care Service Build & Pilot (Thailand · Cambodia)", client: "NIA" },
       { name: "2017 Worker Health Center Branch Setup & Infrastructure", client: "KOSHA" },
