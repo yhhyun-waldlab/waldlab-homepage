@@ -506,7 +506,7 @@ const DOMESTIC_PROJECTS_EN = [
     role: "PM / Design",
     slogan: "Public-private collaboration & latest trends",
     items: [
-      { name: "Non-face-to-face Collaborative Care Platform", client: "Chang Healthcare" },
+      { name: "Telehealth Platform", client: "Chang Healthcare" },
       { name: "Multi-ministry Medical Device R&D Program", client: "Multi-ministry Medical Device Agency" },
       { name: "2021 Mongolia Post-Care Center Operation", client: "KHIDI" },
       { name: "Busan EDC Wellness Center Construction", client: "K-Water" },
