@@ -1,9 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import EmailCopyToast from "@/components/ui/EmailCopyToast";
-import { useCopyContactEmail } from "@/hooks/useCopyContactEmail";
 
 interface CTASectionProps {
   t: (key: string) => string;
@@ -11,8 +7,6 @@ interface CTASectionProps {
 
 export default function CTASection({ t }: CTASectionProps) {
   const titleLines = t("cta.title").split("\n");
-  const { copyContactEmail, toastVisible, contactEmail } = useCopyContactEmail();
-  const emailCopyTitle = t("footer.emailCopyTitle");
 
   return (
     <section className="py-24 lg:py-32 bg-gradient-to-br from-wald-950 via-wald-900 to-wald-800 relative overflow-hidden">
@@ -74,24 +68,7 @@ export default function CTASection({ t }: CTASectionProps) {
             {t("cta.secondary")}
           </button>
         </div>
-
-        {/* Email hint */}
-        <p className="mt-8 text-wald-600 text-sm">
-          {t("cta.emailHintPrefix")}
-          <button
-            type="button"
-            onClick={copyContactEmail}
-            className="cursor-pointer border-0 bg-transparent p-0 font-inherit text-wald-400 underline underline-offset-2 transition-colors hover:text-wald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-wald-900"
-            title={emailCopyTitle}
-            aria-label={emailCopyTitle}
-          >
-            {contactEmail}
-          </button>
-          {t("cta.emailHintSuffix")}
-        </p>
       </div>
-
-      <EmailCopyToast visible={toastVisible} message={t("footer.emailCopyToast")} />
     </section>
   );
 }
