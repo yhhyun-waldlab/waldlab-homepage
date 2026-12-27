@@ -548,7 +548,7 @@ const DOMESTIC_PROJECTS_EN = [
       },
       { name: "Remote Video Consultation System - Chosun Univ. Hospital to Cheongsando", client: "Ministry of Agriculture" },
       { name: "Global CSR - Technical School (Cambodia)", client: "KOTRA" },
-      { name: "Deep-sea Vessel Telemedicine Support Pilot", client: "Ministry of Oceans & Fisheries" },
+      { name: "Pilot Program for Maritime Telemedicine Support", client: "Ministry of Oceans & Fisheries" },
       { name: "Military ICT-integrated Telemedicine System", client: "MND / AFMC" },
       { name: "Smart After-Care Service Testbed Build & Pilot (UAE)", client: "The Catholic Univ. Industry-Academic Cooperation" },
       { name: "Telemedicine Activation Model Development & Pilot", client: "KHIDI" },
