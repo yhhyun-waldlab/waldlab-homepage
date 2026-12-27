@@ -869,7 +869,7 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
       logoVariant: "kumjeung",
     },
     {
-      year: "2022",
+      year: "2022~2023",
       title: t("heritage.tl6Title"),
       org: t("heritage.tl6Org"),
       desc: t("heritage.tl6Desc"),
