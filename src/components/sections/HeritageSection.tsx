@@ -354,7 +354,7 @@ const DOMESTIC_PROJECTS_KO = [
       {
         title: "독립 솔루션 · 외부 수행 과제 (2건)",
         items: [
-          { name: "SafeEntry 근로자 배치 전 건강진단 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
+          { name: "SafeEntry 근로자 작업 전 건강상태 확인 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
           { name: "자율안전 솔루션 PMIS 진단키트", client: "한국전력공사 전력연구원" },
         ],
       },
@@ -490,7 +490,7 @@ const DOMESTIC_PROJECTS_EN = [
         title: "Standalone Solutions · External Engagements (2)",
         items: [
           {
-            name: "SafeEntry – Pre-Placement Occupational Health Examination System",
+            name: "SafeEntry – Pre-Work Health Screening System",
             client: "Wald Lab Inc. · BangsilSoft",
           },
           {
