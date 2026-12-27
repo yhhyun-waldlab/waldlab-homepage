@@ -463,7 +463,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "CRM과 연계한 DM 자동화·발송 시스템", client: "㈜디엠플러스" },
       { name: "경기 남부지역 자동차 부품 산학 협력 네트워크", client: "오산대학교" },
       { name: "다기준 의사분석에 의한 E-Sourcing One-Stop Process", client: "비트교육센터" },
-      { name: "Parking & Hospitality Management System", client: "컴스" },
+      { name: "주차 및 모텔 관리 시스템", client: "컴스" },
     ],
   },
 ] as const;
@@ -613,7 +613,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "CRM-linked DM Automation & Dispatch System", client: "DM Plus" },
       { name: "Gyeonggi Southern Auto Parts Industry-Academia Network", client: "Osan University" },
       { name: "E-Sourcing One-Stop Process via Multi-Criteria Decision Analysis", client: "BIT Academy" },
-      { name: "Parking & Hospitality Management System", client: "COMS" },
+      { name: "Parking & Lodging Management Systems", client: "COMS" },
     ],
   },
 ] as const;
