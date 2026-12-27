@@ -613,7 +613,7 @@ const DOMESTIC_PROJECTS_EN = [
       { name: "CRM-Integrated Direct Mail Automation System", client: "DM Plus" },
       { name: "Gyeonggi Southern Auto Parts Industry-Academia Network", client: "Osan University" },
       { name: "E-Sourcing One-Stop Process via Multi-Criteria Decision Analysis", client: "BIT Academy" },
-      { name: "Parking & Lodging Management Systems", client: "COMS" },
+      { name: "Parking & Lodging Management Systems", client: "COM'S" },
     ],
   },
 ] as const;
@@ -815,7 +815,7 @@ export default function HeritageSection({ t }: HeritageSectionProps) {
       desc: t("heritage.tl0Desc"),
       side: "top",
       logoSrc: "/images/coms.png",
-      logoAlt: "COM's",
+      logoAlt: "COM'S",
       logoVariant: "coms",
     },
     {
