@@ -6,9 +6,8 @@ import { Mail, MapPin } from "lucide-react";
 import WaldblattLogo from "@/components/ui/WaldblattLogo";
 import type { Locale } from "@/lib/i18n";
 import { legalPageHref } from "@/lib/legal-page-locale";
-import { copyTextToClipboard } from "@/lib/copyText";
-
-const CONTACT_EMAIL = "info@waldlab.kr";
+import EmailCopyToast from "@/components/ui/EmailCopyToast";
+import { useCopyContactEmail } from "@/hooks/useCopyContactEmail";
 
 /* 사업자 정보 인라인 헬퍼 */
 function BizItem({ label, value }: { label: string; value: string }) {
@@ -43,8 +42,7 @@ const serviceLinks = [
 export default function Footer({ t, locale: localeProp }: FooterProps) {
   const [clickCount, setClickCount] = useState(0);
   const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const toastTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const [toastVisible, setToastVisible] = useState(false);
+  const { copyContactEmail, toastVisible, contactEmail } = useCopyContactEmail();
   const [storedLocale, setStoredLocale] = useState<Locale>("ko");
 
   useEffect(() => {
@@ -57,26 +55,6 @@ export default function Footer({ t, locale: localeProp }: FooterProps) {
   }, []);
 
   const locale = localeProp ?? storedLocale;
-
-  const showCopyToast = () => {
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    setToastVisible(true);
-    toastTimerRef.current = setTimeout(() => {
-      setToastVisible(false);
-      toastTimerRef.current = null;
-    }, 2300);
-  };
-
-  const handleCopyEmail = async () => {
-    const ok = await copyTextToClipboard(CONTACT_EMAIL);
-    if (ok) showCopyToast();
-  };
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    };
-  }, []);
 
   const emailCopyTitle = t("footer.emailCopyTitle");
   const emailButtonClass =
@@ -133,11 +111,12 @@ export default function Footer({ t, locale: localeProp }: FooterProps) {
                 <Mail size={15} className="shrink-0" />
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
+                  onClick={copyContactEmail}
                   className={emailButtonClass}
                   title={emailCopyTitle}
+                  aria-label={emailCopyTitle}
                 >
-                  {CONTACT_EMAIL}
+                  {contactEmail}
                 </button>
               </div>
               <div className="flex items-center gap-2 text-wald-400 text-sm">
@@ -213,9 +192,10 @@ export default function Footer({ t, locale: localeProp }: FooterProps) {
             <span className="text-wald-700">{t("footer.bizLabelEmail")}</span>{" "}
             <button
               type="button"
-              onClick={handleCopyEmail}
+              onClick={copyContactEmail}
               className={`${emailButtonClass} hover:text-wald-500`}
               title={emailCopyTitle}
+              aria-label={emailCopyTitle}
             >
               {t("footer.bizEmail")}
             </button>
@@ -235,15 +215,7 @@ export default function Footer({ t, locale: localeProp }: FooterProps) {
         </div>
       </div>
 
-      {toastVisible ? (
-        <div
-          className="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-lg border border-wald-700 bg-wald-800 px-4 py-2.5 text-sm text-white shadow-lg"
-          role="status"
-          aria-live="polite"
-        >
-          {t("footer.emailCopyToast")}
-        </div>
-      ) : null}
+      <EmailCopyToast visible={toastVisible} message={t("footer.emailCopyToast")} />
     </footer>
   );
 }
