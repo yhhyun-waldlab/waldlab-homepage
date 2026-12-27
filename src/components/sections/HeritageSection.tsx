@@ -348,7 +348,7 @@ const DOMESTIC_PROJECTS_KO = [
           { name: "SafeLync 원격의료시스템", client: "㈜발트랩" },
           { name: "SafeSync 산업 현장 근로자 건강관리 시스템", client: "㈜발트랩" },
           { name: "SafeStep 만성질환 관리 시스템", client: "㈜발트랩" },
-          { name: "SafePaws 동물 케어 시스템", client: "㈜발트랩" },
+          { name: "SafePaws 동물 건강관리 시스템", client: "㈜발트랩" },
         ],
       },
       {
