@@ -483,7 +483,7 @@ const DOMESTIC_PROJECTS_EN = [
           { name: "SafeLync – Telemedicine System", client: "Wald Lab Inc." },
           { name: "SafeSync – Industrial Worker Health Management System", client: "Wald Lab Inc." },
           { name: "SafeStep – Chronic Disease Management System", client: "Wald Lab Inc." },
-          { name: "SafePaws – Animal Care System", client: "Wald Lab Inc." },
+          { name: "SafePaws – Veterinary Telehealth System", client: "Wald Lab Inc." },
         ],
       },
       {
