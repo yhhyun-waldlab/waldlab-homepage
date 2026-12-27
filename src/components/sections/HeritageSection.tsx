@@ -354,7 +354,7 @@ const DOMESTIC_PROJECTS_KO = [
       {
         title: "독립 솔루션 · 외부 수행 과제 (2건)",
         items: [
-          { name: "SafeEntry 작업 전 건강 체크 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
+          { name: "SafeEntry 작업 전 건강 확인 시스템", client: "㈜발트랩ㆍ㈜방실소프트" },
           { name: "자율안전 솔루션 PMIS 진단키트", client: "한국전력공사 전력연구원" },
         ],
       },
