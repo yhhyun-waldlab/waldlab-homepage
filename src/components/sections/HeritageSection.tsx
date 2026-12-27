@@ -394,7 +394,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "2017년 몽골 사후관리센터 운영", client: "한국보건산업진흥원" },
       { name: "스마트 After-Care 서비스 구축 및 실증 (태국·캄보디아)", client: "한국정보화진흥원" },
       { name: "2017년 근로자건강센터 분소 설치·운영 장비 구매 및 인프라", client: "한국산업안전보건공단" },
-      { name: "몽골 EDCF National Diagnostic and Treatment Center", client: "수출입은행 (대한전선㈜)" },
+      { name: "몽골 EDCF 국립진단치료센터(NDTC)", client: "수출입은행 (대한전선㈜)" },
       { name: "브라질 아마존 현지 수출형 스마트 의료선 개발", client: "산업통상자원부" },
       { name: "2016년 몽골 사후관리 센터 구축", client: "한국보건산업진흥원" },
       { name: "2016년 근로자건강센터 헬스존 설치·운영", client: "한국산업안전보건공단" },
