@@ -233,7 +233,7 @@
     "services": {
       "safelync":    "SafeLync – Telemedicine",
       "safesync":    "SafeSync – Workplace Health Monitoring",
-      "safeentry":   "SafeEntry – Pre-Shift Health Screening System",
+      "safeentry":   "SafeEntry – Pre-Shift Fitness-for-Duty Screening System",
       "safestep":       "SafeStep – Continuous Health Management",
       "safestepcenter": "SafeStep Center – Clinic Management",
       "safepaws":       "SafePaws – Animal Care",
