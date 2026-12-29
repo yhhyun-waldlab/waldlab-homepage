@@ -4,6 +4,49 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Announcement, AnnouncementCategory } from '@/types/announcement';
 import { CATEGORY_LABELS } from '@/types/announcement';
+import {
+  adminBadgeCategory,
+  adminBtnDanger,
+  adminBtnDangerBorder,
+  adminBtnGhost,
+  adminBtnLink,
+  adminBtnPrimary,
+  adminBtnPrimaryLg,
+  adminBtnSecondary,
+  adminCardPad,
+  adminColumnPanel,
+  adminColumnTitle,
+  adminDivider,
+  adminEmpty,
+  adminEmptyPad,
+  adminField,
+  adminFieldDisabled,
+  adminHeader,
+  adminLabel,
+  adminLabelMuted,
+  adminLink,
+  adminListItem,
+  adminListItemActive,
+  adminListPanel,
+  adminLoading,
+  adminMetaBox,
+  adminMetaValue,
+  adminSectionTitle,
+  adminShell,
+  adminSubtitle,
+  adminTabActive,
+  adminTabBar,
+  adminTabInactive,
+  adminTableWrap,
+  adminTdMeta,
+  adminTdMuted,
+  adminTdTitle,
+  adminThead,
+  adminTitle,
+  adminTr,
+  adminTbody,
+  adminTh,
+} from '../adminUi';
 
 type Tab = 'posts' | 'inquiries';
 
@@ -22,10 +65,22 @@ type Inquiry = {
 };
 
 const STATUS_LABELS: Record<string, { ko: string; color: string }> = {
-  pending: { ko: '대기', color: 'bg-yellow-100 text-yellow-800' },
-  in_progress: { ko: '진행중', color: 'bg-blue-100 text-blue-800' },
-  completed: { ko: '완료', color: 'bg-green-100 text-green-800' },
-  archived: { ko: '보관', color: 'bg-gray-100 text-gray-800' },
+  pending: {
+    ko: '대기',
+    color: 'bg-amber-500/15 text-amber-300 border border-amber-500/25',
+  },
+  in_progress: {
+    ko: '진행중',
+    color: 'bg-teal-500/15 text-teal-300 border border-teal-500/25',
+  },
+  completed: {
+    ko: '완료',
+    color: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25',
+  },
+  archived: {
+    ko: '보관',
+    color: 'bg-slate-500/15 text-slate-400 border border-slate-500/25',
+  },
 };
 
 export default function AdminDashboardPage() {
@@ -169,8 +224,8 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-gray-600">로딩 중...</div>
+      <div className={`${adminShell} flex items-center justify-center`}>
+        <div className={adminLoading}>로딩 중...</div>
       </div>
     );
   }
@@ -182,48 +237,41 @@ export default function AdminDashboardPage() {
   const pendingCount = inquiries.filter(i => i.status === 'pending').length;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className={adminShell}>
       {/* Header */}
-      <header className="bg-white border-b border-gray-200">
+      <header className={adminHeader}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
-              Wald Lab 관리자
-            </h1>
-            <p className="text-sm text-gray-600">게시판 관리 및 문의사항 확인</p>
+            <h1 className={adminTitle}>Wald Lab 관리자</h1>
+            <p className={adminSubtitle}>게시판 관리 및 문의사항 확인</p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="px-4 py-2 text-sm text-gray-700 hover:text-gray-900 border border-gray-300 rounded-md hover:bg-gray-50"
-          >
+          <button type="button" onClick={handleLogout} className={adminBtnGhost}>
             로그아웃
           </button>
         </div>
 
         {/* Tabs */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-8 border-b border-gray-200">
+          <div className={adminTabBar}>
             <button
+              type="button"
               onClick={() => setActiveTab('posts')}
               className={`pb-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                activeTab === 'posts'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                activeTab === 'posts' ? adminTabActive : adminTabInactive
               }`}
             >
               게시판 관리 ({posts.length})
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('inquiries')}
               className={`pb-4 px-1 border-b-2 font-medium text-sm transition-colors relative ${
-                activeTab === 'inquiries'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                activeTab === 'inquiries' ? adminTabActive : adminTabInactive
               }`}
             >
               문의사항 ({inquiries.length})
               {pendingCount > 0 && (
-                <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+                <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500/90 rounded-full">
                   {pendingCount}
                 </span>
               )}
@@ -285,65 +333,42 @@ function PostsTab({
   return (
     <>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-semibold text-gray-900">
-          전체 게시글 ({posts.length})
-        </h2>
-        <button
-          onClick={onNewPost}
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium"
-        >
+        <h2 className={adminSectionTitle}>전체 게시글 ({posts.length})</h2>
+        <button type="button" onClick={onNewPost} className={adminBtnPrimary}>
           + 새 게시글
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className={adminTableWrap}>
+        <table className="min-w-full">
+          <thead className={adminThead}>
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                제목
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                카테고리
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                날짜
-              </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                작업
-              </th>
+              <th className={adminTh}>제목</th>
+              <th className={adminTh}>카테고리</th>
+              <th className={adminTh}>날짜</th>
+              <th className={`${adminTh} text-right`}>작업</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className={adminTbody}>
             {posts.map((post) => (
-              <tr key={post.id} className="hover:bg-gray-50">
+              <tr key={post.id} className={adminTr}>
                 <td className="px-6 py-4">
-                  <div className="text-sm font-medium text-gray-900">
-                    {post.title.ko}
-                  </div>
-                  <div className="text-sm text-gray-500 line-clamp-1">
-                    {post.excerpt.ko}
-                  </div>
+                  <div className={adminTdTitle}>{post.title.ko}</div>
+                  <div className={`${adminTdMuted} line-clamp-1`}>{post.excerpt.ko}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded">
+                  <span className={adminBadgeCategory}>
                     {CATEGORY_LABELS[post.category]?.ko || post.tag.ko}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className={`px-6 py-4 whitespace-nowrap ${adminTdMeta}`}>
                   {new Date(post.date).toLocaleDateString('ko-KR')}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                  <button
-                    onClick={() => onEdit(post)}
-                    className="text-blue-600 hover:text-blue-900"
-                  >
+                  <button type="button" onClick={() => onEdit(post)} className={adminBtnLink}>
                     수정
                   </button>
-                  <button
-                    onClick={() => onDelete(post.id)}
-                    className="text-red-600 hover:text-red-900"
-                  >
+                  <button type="button" onClick={() => onDelete(post.id)} className={adminBtnDanger}>
                     삭제
                   </button>
                 </td>
@@ -353,9 +378,7 @@ function PostsTab({
         </table>
 
         {posts.length === 0 && (
-          <div className="text-center py-12 text-gray-500">
-            게시글이 없습니다. 새 게시글을 작성해보세요.
-          </div>
+          <div className={adminEmpty}>게시글이 없습니다. 새 게시글을 작성해보세요.</div>
         )}
       </div>
     </>
@@ -380,22 +403,21 @@ function InquiriesTab({
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Inquiry List */}
       <div className="lg:col-span-1">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">
+        <h2 className={`${adminSectionTitle} mb-4`}>
           문의 목록 ({inquiries.length})
         </h2>
-        <div className="bg-white rounded-lg shadow divide-y divide-gray-200 max-h-[calc(100vh-250px)] overflow-y-auto">
+        <div className={adminListPanel}>
           {inquiries.map((inquiry) => (
             <button
               key={inquiry.id}
+              type="button"
               onClick={() => onSelect(inquiry)}
-              className={`w-full text-left p-4 hover:bg-gray-50 transition-colors ${
-                selectedInquiry?.id === inquiry.id ? 'bg-blue-50' : ''
+              className={`${adminListItem} ${
+                selectedInquiry?.id === inquiry.id ? adminListItemActive : ''
               }`}
             >
               <div className="flex items-start justify-between mb-2">
-                <div className="font-medium text-gray-900 truncate flex-1">
-                  {inquiry.org_name}
-                </div>
+                <div className={`${adminTdTitle} truncate flex-1`}>{inquiry.org_name}</div>
                 <span
                   className={`ml-2 px-2 py-1 text-xs font-medium rounded ${
                     STATUS_LABELS[inquiry.status]?.color
@@ -404,30 +426,27 @@ function InquiriesTab({
                   {STATUS_LABELS[inquiry.status]?.ko}
                 </span>
               </div>
-              <div className="text-sm text-gray-600 mb-1">{inquiry.contact_name}</div>
-              <div className="text-xs text-gray-500">
+              <div className={`text-sm text-slate-300 mb-1`}>{inquiry.contact_name}</div>
+              <div className="text-xs text-slate-500">
                 {new Date(inquiry.created_at).toLocaleString('ko-KR')}
               </div>
             </button>
           ))}
 
-          {inquiries.length === 0 && (
-            <div className="p-8 text-center text-gray-500">
-              문의사항이 없습니다.
-            </div>
-          )}
+          {inquiries.length === 0 && <div className={adminEmptyPad}>문의사항이 없습니다.</div>}
         </div>
       </div>
 
       {/* Inquiry Detail */}
       <div className="lg:col-span-2">
         {selectedInquiry ? (
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className={adminCardPad}>
             <div className="flex items-start justify-between mb-6">
-              <h2 className="text-xl font-semibold text-gray-900">문의 상세</h2>
+              <h2 className={adminSectionTitle}>문의 상세</h2>
               <button
+                type="button"
                 onClick={() => onSelect(null)}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-slate-500 hover:text-slate-300 transition-colors"
               >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -438,13 +457,11 @@ function InquiriesTab({
             <div className="space-y-4">
               {/* Status Selector */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  처리 상태
-                </label>
+                <label className={adminLabel}>처리 상태</label>
                 <select
                   value={selectedInquiry.status}
                   onChange={(e) => onUpdateStatus(selectedInquiry.id, e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                  className={adminField}
                 >
                   <option value="pending">대기</option>
                   <option value="in_progress">진행중</option>
@@ -453,68 +470,66 @@ function InquiriesTab({
                 </select>
               </div>
 
-              <div className="border-t border-gray-200 pt-4 space-y-3">
+              <div className={`${adminDivider} pt-4 space-y-3`}>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">서비스</span>
-                  <p className="mt-1 text-gray-900">{selectedInquiry.service}</p>
+                  <span className={adminLabelMuted}>서비스</span>
+                  <p className={adminMetaValue}>{selectedInquiry.service}</p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">기관/회사명</span>
-                  <p className="mt-1 text-gray-900">{selectedInquiry.org_name}</p>
+                  <span className={adminLabelMuted}>기관/회사명</span>
+                  <p className={adminMetaValue}>{selectedInquiry.org_name}</p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">담당자명</span>
-                  <p className="mt-1 text-gray-900">{selectedInquiry.contact_name}</p>
+                  <span className={adminLabelMuted}>담당자명</span>
+                  <p className={adminMetaValue}>{selectedInquiry.contact_name}</p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">직책 / 부서</span>
-                  <p className="mt-1 text-gray-900">
+                  <span className={adminLabelMuted}>직책 / 부서</span>
+                  <p className={adminMetaValue}>
                     {selectedInquiry.position?.trim() ? selectedInquiry.position : "—"}
                   </p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">연락처</span>
-                  <p className="mt-1 text-gray-900">
-                    <a href={`tel:${selectedInquiry.phone}`} className="text-blue-600 hover:underline">
+                  <span className={adminLabelMuted}>연락처</span>
+                  <p className={adminMetaValue}>
+                    <a href={`tel:${selectedInquiry.phone}`} className={adminLink}>
                       {selectedInquiry.phone}
                     </a>
                   </p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">이메일</span>
-                  <p className="mt-1 text-gray-900">
-                    <a href={`mailto:${selectedInquiry.email}`} className="text-blue-600 hover:underline">
+                  <span className={adminLabelMuted}>이메일</span>
+                  <p className={adminMetaValue}>
+                    <a href={`mailto:${selectedInquiry.email}`} className={adminLink}>
                       {selectedInquiry.email}
                     </a>
                   </p>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-500">상세 문의 내용</span>
-                  <p className="mt-1 text-gray-900 whitespace-pre-wrap bg-gray-50 p-4 rounded-md">
-                    {selectedInquiry.inquiry}
-                  </p>
+                  <span className={adminLabelMuted}>상세 문의 내용</span>
+                  <p className={adminMetaBox}>{selectedInquiry.inquiry}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   <div>
-                    <span className="text-sm font-medium text-gray-500">접수일시</span>
-                    <p className="mt-1 text-sm text-gray-900">
+                    <span className={adminLabelMuted}>접수일시</span>
+                    <p className={`mt-1 text-sm ${adminMetaValue}`}>
                       {new Date(selectedInquiry.created_at).toLocaleString('ko-KR')}
                     </p>
                   </div>
                   <div>
-                    <span className="text-sm font-medium text-gray-500">수정일시</span>
-                    <p className="mt-1 text-sm text-gray-900">
+                    <span className={adminLabelMuted}>수정일시</span>
+                    <p className={`mt-1 text-sm ${adminMetaValue}`}>
                       {new Date(selectedInquiry.updated_at).toLocaleString('ko-KR')}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-gray-200 pt-6 mt-2 flex justify-end">
+              <div className={`${adminDivider} pt-6 mt-2 flex justify-end`}>
                 <button
                   type="button"
                   onClick={() => onDelete(selectedInquiry.id)}
-                  className="px-4 py-2 text-sm font-medium text-red-600 rounded-md border border-red-200 hover:bg-red-50 hover:text-red-700 transition-colors"
+                  className={adminBtnDangerBorder}
                 >
                   문의 삭제
                 </button>
@@ -522,7 +537,7 @@ function InquiriesTab({
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow p-12 text-center text-gray-500">
+          <div className={`${adminCardPad} py-12 text-center text-slate-500`}>
             문의를 선택하면 상세 내용을 확인할 수 있습니다.
           </div>
         )}
@@ -589,13 +604,12 @@ function PostEditor({
     }
   };
 
-  const fieldClass =
-    'w-full px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500';
-  const labelClass = 'block text-sm font-medium text-gray-700 mb-2';
+  const fieldClass = adminField;
+  const labelClass = adminLabel;
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">
+    <div className={adminCardPad}>
+      <h2 className={`${adminSectionTitle} mb-6`}>
         {post ? '게시글 수정' : '새 게시글 작성'}
       </h2>
 
@@ -639,7 +653,7 @@ function PostEditor({
                   type="text"
                   value={formData.id}
                   disabled
-                  className={`${fieldClass} bg-gray-50 text-gray-500 cursor-not-allowed`}
+                  className={`${fieldClass} ${adminFieldDisabled}`}
                 />
               </>
             ) : (
@@ -660,10 +674,8 @@ function PostEditor({
         {/* Split pane: KO | EN */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Korean column */}
-          <div className="flex flex-col gap-4 min-h-0 rounded-lg border border-gray-200 bg-gray-50/80 p-5">
-            <h3 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-3">
-              🇰🇷 한국어
-            </h3>
+          <div className={`flex flex-col gap-4 min-h-0 ${adminColumnPanel}`}>
+            <h3 className={adminColumnTitle}>🇰🇷 한국어</h3>
 
             <div>
               <label className={labelClass}>제목</label>
@@ -715,10 +727,8 @@ function PostEditor({
           </div>
 
           {/* English column */}
-          <div className="flex flex-col gap-4 min-h-0 rounded-lg border border-gray-200 bg-gray-50/80 p-5">
-            <h3 className="text-sm font-semibold text-gray-900 border-b border-gray-200 pb-3">
-              EN English
-            </h3>
+          <div className={`flex flex-col gap-4 min-h-0 ${adminColumnPanel}`}>
+            <h3 className={adminColumnTitle}>EN English</h3>
 
             <div>
               <label className={labelClass}>Title</label>
@@ -771,19 +781,11 @@ function PostEditor({
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap justify-end gap-3 pt-6 border-t border-gray-200">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-md transition-colors"
-          >
+        <div className={`flex flex-wrap justify-end gap-3 pt-6 ${adminDivider}`}>
+          <button type="button" onClick={onCancel} className={adminBtnSecondary}>
             취소
           </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-medium rounded-md transition-colors"
-          >
+          <button type="submit" disabled={saving} className={adminBtnPrimaryLg}>
             {saving ? '저장 중...' : '저장'}
           </button>
         </div>

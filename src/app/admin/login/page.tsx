@@ -2,6 +2,17 @@
 
 import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import {
+  adminBtnPrimaryLg,
+  adminErrorBox,
+  adminField,
+  adminLabel,
+  adminLink,
+  adminLoginCard,
+  adminLoginShell,
+  adminSubtitle,
+  adminTitle,
+} from '../adminUi';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -53,26 +64,21 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4">
+    <div className={adminLoginShell}>
       <div className="max-w-md w-full">
         {/* Logo/Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Wald Lab 관리자
-          </h1>
-          <p className="text-gray-600">게시판 관리 시스템</p>
+          <h1 className={`text-3xl ${adminTitle} mb-2`}>Wald Lab 관리자</h1>
+          <p className={adminSubtitle}>게시판 관리 시스템</p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-white rounded-lg shadow-md p-8">
-          <h2 className="text-xl font-semibold mb-6">로그인</h2>
+        <div className={adminLoginCard}>
+          <h2 className="text-xl font-semibold text-slate-100 mb-6">로그인</h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+              <label htmlFor="email" className={adminLabel}>
                 이메일
               </label>
               <input
@@ -80,17 +86,14 @@ export default function AdminLoginPage() {
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className={adminField}
                 placeholder="yhhyun@waldlab.kr"
                 required
               />
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
+              <label htmlFor="password" className={adminLabel}>
                 비밀번호
               </label>
               <input
@@ -98,31 +101,23 @@ export default function AdminLoginPage() {
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className={adminField}
                 placeholder="••••••••"
                 required
               />
             </div>
 
-            {error && (
-              <div className="bg-red-50 text-red-600 px-4 py-3 rounded-md text-sm">
-                {error}
-              </div>
-            )}
+            {error && <div className={adminErrorBox}>{error}</div>}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-medium py-2 px-4 rounded-md transition-colors"
-            >
+            <button type="submit" disabled={loading} className={`w-full ${adminBtnPrimaryLg}`}>
               {loading ? '로그인 중...' : '로그인'}
             </button>
           </form>
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-6 text-sm text-gray-600">
-          <a href="/" className="hover:text-blue-600">
+        <div className="text-center mt-6 text-sm text-slate-500">
+          <a href="/" className={adminLink}>
             홈페이지로 돌아가기 →
           </a>
         </div>
