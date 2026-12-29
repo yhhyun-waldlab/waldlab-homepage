@@ -103,7 +103,13 @@ export default function Footer({ t, locale: localeProp }: FooterProps) {
             >
               <WaldblattLogo height={40} variant="light" />
             </div>
-            <p className="text-wald-300 text-sm leading-relaxed mb-6 max-w-sm">
+            <p
+              className={`text-sm leading-relaxed mb-6 max-w-sm ${
+                locale === "en"
+                  ? "text-teal-200/80 tracking-wide"
+                  : "text-slate-300"
+              }`}
+            >
               {t("footer.tagline")}
             </p>
             <div className="flex flex-col gap-2">
