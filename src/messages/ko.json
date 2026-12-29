@@ -1087,13 +1087,13 @@
     "emailCopyTitle": "클릭하여 이메일 복사",
     "emailCopyToast": "이메일 주소가 복사되었습니다",
     "links": {
-      "platform": "세이프웨이 플랫폼",
-      "safelync": "세이프링크",
-      "safeentry": "세이프엔트리",
-      "safesync": "세이프싱크",
-      "safestep": "세이프스텝",
-      "safestepcenter": "세이프스텝 센터",
-      "safepaws": "세이프포즈"
+      "platform": "SafeWay 플랫폼",
+      "safelync": "SafeLync",
+      "safeentry": "SafeEntry",
+      "safesync": "SafeSync",
+      "safestep": "SafeStep",
+      "safestepcenter": "SafeStep Center",
+      "safepaws": "SafePaws"
     }
   }
 }
