@@ -462,7 +462,7 @@ const DOMESTIC_PROJECTS_KO = [
       { name: "드러그인포 (의약품 정보 시스템)", client: "㈜비트컴퓨터" },
       { name: "CRM과 연계한 DM 자동화·발송 시스템", client: "㈜디엠플러스" },
       { name: "경기 남부지역 자동차 부품 산학 협력 네트워크", client: "오산대학교" },
-      { name: "다기준 의사분석에 의한 E-Sourcing One-Stop Process", client: "비트교육센터" },
+      { name: "다기준 의사결정 분석 기반 통합 전자조달 프로세스", client: "비트교육센터" },
       { name: "주차 및 숙박 관리 시스템", client: "컴스" },
     ],
   },
