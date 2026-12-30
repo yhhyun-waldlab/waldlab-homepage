@@ -157,7 +157,7 @@ export default function SafeWayPage() {
               <p className="text-wald-400 text-base leading-relaxed mb-8 max-w-xl">
                 {ko
                   ? "SafeWay는 Wald Lab의 모든 디지털 헬스케어 솔루션을 일관되게 설계·구축하는 통합 플랫폼 아키텍처입니다. 불필요한 복잡함은 과감히 덜어내고, 표준화된 데이터 구조·보안 원칙·직관적 UX를 모든 제품에 일관되게 적용합니다."
-                  : "SafeWay is the unified platform architecture for designing and building all Wald Lab digital healthcare solutions consistently. We boldly strip away unnecessary complexity and apply standardized data structures, security principles, and intuitive UX consistently across every product."}
+                  : "SafeWay is the unified platform architecture for designing and building all Wald Lab digital healthcare solutions consistently. We boldly strip away unnecessary complexity and apply standardized data structures, security principles, and intuitive UX across every product."}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -1025,10 +1025,10 @@ export default function SafeWayPage() {
             <Shield size={28} style={{ color: GREEN }} />
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            {ko ? "SafeWay 아키텍처로 설계된" : "Designed on SafeWay Architecture,"}
+            {ko ? "SafeWay 아키텍처로 설계된" : "Wald Lab Services"}
             <br />
             <span style={{ color: GREEN }}>
-              {ko ? "Wald Lab의 서비스" : "Wald Lab Services"}
+              {ko ? "Wald Lab의 서비스" : "Built on SafeWay Architecture"}
             </span>
           </h2>
           <p className="text-wald-300 text-base mb-8 leading-relaxed">
