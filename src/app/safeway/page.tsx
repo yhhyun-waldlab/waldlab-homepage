@@ -151,13 +151,13 @@ export default function SafeWayPage() {
               </h1>
               <p className="text-xl lg:text-2xl font-medium text-wald-300 leading-snug mb-6">
                 {ko
-                  ? "Wald Lab 서비스 전체의\n근간 플랫폼"
-                  : "The Proprietary Foundation\nUnderpinning All Wald Lab Services"}
+                  ? "Wald Lab 서비스 전체의\n통합 플랫폼 아키텍처"
+                  : "The Unified Platform Architecture\nfor All Wald Lab Services"}
               </p>
               <p className="text-wald-400 text-base leading-relaxed mb-8 max-w-xl">
                 {ko
-                  ? "SafeWay는 Wald Lab 디지털 헬스케어 시스템의 모든 서비스를 움직이는 핵심 엔진입니다. 모든 솔루션이 SafeWay 위에서 완벽하게 연결되고 작동합니다. 불필요한 복잡함은 과감히 덜어내고, 데이터의 본질과 보안에만 집중한 프레임워크. Wald Lab의 기술이 가장 강력하게 빛나는 기반입니다."
-                  : "SafeWay is the core engine powering every service in Wald Lab's digital healthcare system. From SafeLync and SafeSync to SafeEntry, SafeStep, and SafePaws — every solution is seamlessly connected and operated on SafeWay. A framework that boldly strips away unnecessary complexity to focus solely on data integrity and security. The foundation where Wald Lab's technology shines at its most powerful."}
+                  ? "SafeWay는 Wald Lab의 모든 디지털 헬스케어 솔루션을 일관되게 설계·구축하는 통합 플랫폼 아키텍처입니다. 불필요한 복잡함은 과감히 덜어내고, 표준화된 데이터 구조·보안 원칙·직관적 UX를 모든 제품에 일관되게 적용합니다."
+                  : "SafeWay is the unified platform architecture for designing and building all Wald Lab digital healthcare solutions consistently. We boldly strip away unnecessary complexity and apply standardized data structures, security principles, and intuitive UX consistently across every product."}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -447,12 +447,12 @@ export default function SafeWayPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[12px] font-mono font-black" style={{ color: GREEN }}>
-                      SafeWay Core
+                      SafeWay Platform
                     </span>
                     <span className="text-[9px] font-mono text-wald-500">LAYER 0 / PLATFORM</span>
                   </div>
                   <p className="text-[10px] text-wald-500 mt-1 font-mono">
-                    {ko ? "// 모든 Wald Lab 서비스의 기반" : "// Foundation for all Wald Lab services"}
+                    {ko ? "// Wald Lab 서비스의 공통 플랫폼 아키텍처" : "// Common platform architecture for Wald Lab services"}
                   </p>
                 </div>
 
@@ -466,7 +466,7 @@ export default function SafeWayPage() {
 
                 {/* Services */}
                 <div className="grid grid-cols-3 gap-2">
-                  {(["SafeLync", "SafeEntry", "SafeSync"] as const).map((svc, i) => {
+                  {(["SafeLync", "SafeSync", "SafeStep"] as const).map((svc, i) => {
                     const colors = ["#228BE6", "#82C91E", "#FA5252"];
                     return (
                       <div
@@ -682,10 +682,6 @@ export default function SafeWayPage() {
                     desc: ko
                       ? "전송 계층 암호화 (HTTPS 기반)"
                       : "Transport-layer encryption (HTTPS)",
-                  },
-                  {
-                    proto: "WAP",
-                    desc: ko ? "무선 구간 데이터 보안 프로토콜" : "Wireless segment security protocol",
                   },
                 ].map(({ proto, desc }) => (
                   <div
@@ -1029,16 +1025,16 @@ export default function SafeWayPage() {
             <Shield size={28} style={{ color: GREEN }} />
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            {ko ? "SafeWay가 뒷받침하는" : "Powered by SafeWay,"}
+            {ko ? "SafeWay 아키텍처로 설계된" : "Designed on SafeWay Architecture,"}
             <br />
             <span style={{ color: GREEN }}>
-              {ko ? "Wald Lab의 모든 서비스" : "every Wald Lab service"}
+              {ko ? "Wald Lab의 서비스" : "Wald Lab Services"}
             </span>
           </h2>
           <p className="text-wald-300 text-base mb-8 leading-relaxed">
             {ko
-              ? "SafeWay는 Wald Lab이 라인업한 솔루션의 기반 플랫폼으로, 모든 서비스의 신뢰성과 보안을 책임집니다. SafeWay 위에서 구동되는 Wald Lab의 서비스를 만나보세요."
-              : "SafeWay is the foundation platform for Wald Lab's lineup of solutions—ensuring reliability and security across every service. Explore Wald Lab services built on SafeWay."}
+              ? "SafeWay는 Wald Lab 솔루션 라인업의 일관된 신뢰성과 보안을 담보하는 기반 플랫폼 아키텍처입니다. SafeWay 아키텍처가 적용된 Wald Lab의 서비스를 만나보세요."
+              : "SafeWay is the foundational platform architecture that ensures consistent reliability and security across Wald Lab's solution lineup. Discover Wald Lab services built on SafeWay architecture."}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
