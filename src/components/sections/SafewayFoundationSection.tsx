@@ -81,7 +81,7 @@ export default function SafewayFoundationSection({ t }: SafewayFoundationSection
           </span>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
-            Powered by{" "}
+            {t("platform.foundationTitleBefore")}
             <span style={{
               background: "linear-gradient(130deg, #82C91E 0%, #52b788 60%)",
               WebkitBackgroundClip: "text",
@@ -90,8 +90,9 @@ export default function SafewayFoundationSection({ t }: SafewayFoundationSection
             }}>
               SafeWay
             </span>
+            {t("platform.foundationTitleAfter")}
           </h2>
-          <p className="text-base max-w-xl mx-auto" style={{ color: "rgba(116,198,157,0.6)" }}>
+          <p className="text-base max-w-xl mx-auto break-keep" style={{ color: "rgba(116,198,157,0.6)" }}>
             {t("platform.description")}
           </p>
         </div>

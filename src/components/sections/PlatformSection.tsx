@@ -43,7 +43,7 @@ export default function PlatformSection({ t }: PlatformSectionProps) {
           <p className="text-wald-600 text-base font-medium mb-6">
             {t("platform.subtitle")}
           </p>
-          <p className="text-wald-700 text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-wald-700 text-lg max-w-2xl mx-auto leading-relaxed break-keep">
             {t("platform.description")}
           </p>
         </div>
@@ -90,14 +90,14 @@ export default function PlatformSection({ t }: PlatformSectionProps) {
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-wald-400/20 rounded-full border border-wald-400/30 mb-6">
                 <div className="w-1.5 h-1.5 bg-wald-400 rounded-full animate-pulse" />
                 <span className="text-wald-300 text-xs font-semibold tracking-wider uppercase">
-                  Core Infrastructure
+                  {t("platform.cardBadge")}
                 </span>
               </div>
               <h3 className="text-3xl lg:text-4xl font-bold text-white mb-4">
                 SafeWay Platform
               </h3>
-              <p className="text-wald-300 text-base leading-relaxed mb-8 max-w-lg">
-                {t("platform.description")}
+              <p className="text-wald-300 text-base leading-relaxed mb-8 max-w-lg break-keep">
+                {t("platform.cardDescription")}
               </p>
               <Link
                 href="/safeway"
@@ -123,7 +123,7 @@ export default function PlatformSection({ t }: PlatformSectionProps) {
               <h4 className="font-bold text-wald-900 text-sm mb-2">
                 {t(`platform.${key}Title`)}
               </h4>
-              <p className="text-wald-600 text-xs leading-relaxed">
+              <p className="text-wald-600 text-xs leading-relaxed break-keep">
                 {t(`platform.${key}Desc`)}
               </p>
             </div>
